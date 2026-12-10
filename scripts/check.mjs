@@ -1,13 +1,14 @@
 // Checks a pull request to the list (README.md#加进列表): plugins.json and blocked.json are as NextTodo reads
 // them, and each plugin added or changed has a latest Release whose plugin.zip passes
-// `nexttodo-plugin check --strict` and says what its entry says. Run with the pull request's base commit.
+// `nexttodo-plugin check --strict` and says what its entry says. Run with the commit merging the pull
+// request into the list; it only reads that commit's files.
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const base = process.argv[2];
+const merged = process.argv[2];
 const problems = [];
 const problem = (text) => problems.push(text);
 
@@ -19,6 +20,12 @@ const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes
 /** In Chinese and English both, as the rules for plugins want (NextTodo's docs/design/plugins.md#开发规范). */
 const localized = (v) => only(v, ["zh", "en"]) && typeof v.zh === "string" && v.zh.trim() !== "" && typeof v.en === "string" && v.en.trim() !== "";
 const set = (v, of, most) => Array.isArray(v) && v.length > 0 && v.length <= most && new Set(v).size === v.length && v.every((x) => of.includes(x));
+
+/** Whether `v` is a day that exists, `YYYY-MM-DD`: `Date` takes 2026-02-30 as March 2nd. */
+function day(v) {
+  const d = new Date(`${v}T00:00:00Z`);
+  return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v);
+}
 
 /** What is wrong with list entry `p`, as NextTodo reads them. */
 function entry(p) {
@@ -32,7 +39,7 @@ function entry(p) {
     problem(`${at}: author 是 {name, url}，url 可以不写，写了要是 https 地址`);
   if (!set(p.categories, CATEGORIES, 3)) problem(`${at}: categories 是 1 到 3 个分类：${CATEGORIES.join("、")}`);
   if (!set(p.screens, SCREENS, 2)) problem(`${at}: screens 是 phone、computer 中的一个或两个`);
-  if (typeof p.added !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.added) || Number.isNaN(Date.parse(p.added))) problem(`${at}: added 是加入的日期，如 2026-12-10`);
+  if (!day(p.added)) problem(`${at}: added 是加入的日期，如 2026-12-10`);
 }
 
 /** What is wrong with blocklist entry `b`. */
@@ -44,12 +51,13 @@ function blocked(b) {
   if (!localized(b.reason)) problem(`${at}: reason 要有中文和英文（zh、en）`);
 }
 
-const read = (file, commit) => JSON.parse(commit ? execFileSync("git", ["show", `${commit}:${file}`], { encoding: "utf8" }) : readFileSync(file, "utf8"));
+const read = (file, commit) => JSON.parse(execFileSync("git", ["show", `${commit}:${file}`], { encoding: "utf8" }));
+const base = `${merged}^1`;
 
-const changed = execFileSync("git", ["diff", "--name-only", base, "HEAD"], { encoding: "utf8" }).split("\n").filter(Boolean);
+const changed = execFileSync("git", ["diff", "--name-only", base, merged], { encoding: "utf8" }).split("\n").filter(Boolean);
 if (changed.some((f) => f !== "plugins.json")) problem(`这个 PR 只应改 plugins.json，还改了：${changed.filter((f) => f !== "plugins.json").join("、")}`);
 
-const list = read("plugins.json");
+const list = read("plugins.json", merged);
 if (!object(list) || !Array.isArray(list.plugins)) problem('plugins.json 是 {"plugins": [...]}');
 const plugins = Array.isArray(list?.plugins) ? list.plugins : [];
 /** The entries written right, whose plugins can be looked at. */
@@ -60,7 +68,7 @@ const right = plugins.filter((p) => {
 });
 const ids = plugins.map((p) => p?.id);
 for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problem(`${id}: 列了两次`);
-const block = read("blocked.json");
+const block = read("blocked.json", merged);
 if (!object(block) || !Array.isArray(block.blocked)) problem('blocked.json 是 {"blocked": [...]}');
 (Array.isArray(block?.blocked) ? block.blocked : []).forEach(blocked);
 

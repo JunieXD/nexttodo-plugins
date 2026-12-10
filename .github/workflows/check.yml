@@ -1,9 +1,10 @@
 # Each pull request to the list, as README.md#加进列表 says: only on pull requests, the older run of one
-# given new commits stopped.
+# given new commits stopped. Run by this repository's own workflow and script, not the pull request's,
+# which could change them: what it brings is only read, as data.
 name: Check
 
 on:
-  pull_request:
+  pull_request_target:
 
 concurrency:
   group: check-${{ github.event.pull_request.number }}
@@ -17,11 +18,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
+      # The pull request merged into the list, as GitHub makes it, with the list it goes into.
+      - run: git fetch --no-tags --depth=2 origin "refs/pull/${{ github.event.pull_request.number }}/merge"
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: node scripts/check.mjs "${{ github.event.pull_request.base.sha }}"
+      - run: node scripts/check.mjs FETCH_HEAD
         env:
           GITHUB_TOKEN: ${{ github.token }}
