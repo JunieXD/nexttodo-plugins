@@ -30,6 +30,19 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
 
 New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing the entry. Plugins using `nt.experimental` aren't taken.
 
+## Plugins people want
+
+Plugins NextTodo's users have asked for that nobody has made yet. To make one, open an issue first so that two people don't make the same; once done, add it to the list as above.
+
+| Plugin | What people want | Roughly how |
+|---|---|---|
+| Time tracking | Tap start before doing a task and stop when done, to see how long each took | Start and stop in a details panel, the running one at the top of Next, the background stopping it when the task is completed on this device, a page with the totals |
+| Sticky notes | A folder's tasks laid out as cards, descriptions showing | A folder view, each card showing its description with `<nt-markdown>`, edited in place; pinned ones at the top of Next |
+| Review plan | Reviews spaced out along the forgetting curve | A chain of review tasks linked by dependencies, each due 1, 1, 2, 3, 8 and 15 days after the one before is done (`due_after`); more generally, a chain of tasks saved as a template to add to a folder |
+| Gantt chart | A project laid out in time | A folder view with bars from start to due, dependencies as arrows, dragging to change dates and linking to add dependencies |
+| Checklist progress | How far a description's checklist has got | A badge saying "☑ 2/3", the next step in a details panel with "Done", turning a checklist into tasks |
+| Priorities and quadrants | Tasks sorted by importance and urgency | Priorities as tags, a folder view with the four quadrants |
+
 ## Blocklist
 
 `blocked.json` lists only versions of plugins confirmed to be malicious. A version on it can't be installed; where it is installed, NextTodo turns it off on every device at its daily check for updates, saying why.
