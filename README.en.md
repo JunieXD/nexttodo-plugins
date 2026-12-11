@@ -8,7 +8,7 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
 
 ## Adding a plugin
 
-1. Keep the plugin in a GitHub repository of its own, its latest Release with a `plugin.zip` asset; the [plugin template](https://github.com/JunieXD/nexttodo-plugin-template) makes one for each tag.
+1. Keep the plugin in a public GitHub repository of its own, its latest Release with a `plugin.zip` asset; the [plugin template](https://github.com/JunieXD/nexttodo-plugin-template) makes one for each tag.
 2. Open a pull request changing only `plugins.json`, with an entry in `plugins`:
 
    ```json

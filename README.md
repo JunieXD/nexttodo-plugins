@@ -8,7 +8,7 @@
 
 ## 加进列表
 
-1. 插件放在自己的 GitHub 仓库里，最新的 Release 带着附件 `plugin.zip`，用[插件模板](https://github.com/JunieXD/nexttodo-plugin-template)打标签时会自动发。
+1. 插件放在自己的公开 GitHub 仓库里，最新的 Release 带着附件 `plugin.zip`，用[插件模板](https://github.com/JunieXD/nexttodo-plugin-template)打标签时会自动发。
 2. 提一个 PR，只改 `plugins.json`，在 `plugins` 里加一项：
 
    ```json
