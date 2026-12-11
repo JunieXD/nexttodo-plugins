@@ -7,8 +7,8 @@
         "en": "Pomodoro"
       },
       "description": {
-        "zh": "专注 25 分钟，休息 5 分钟，记下每个事项用了几个番茄",
-        "en": "Focus for 25 minutes, rest for 5, and count the pomodoros each task takes"
+        "zh": "按番茄工作法交替专注和休息，记录每个事项所用的番茄数",
+        "en": "Alternate focus and breaks with the Pomodoro Technique, and count the pomodoros each task takes"
       },
       "author": {
         "name": "NextTodo"
@@ -29,8 +29,8 @@
         "en": "Habits"
       },
       "description": {
-        "zh": "给习惯定下每周做几次，每天打卡，看这周做到了没有",
-        "en": "Set how many times a week to do each habit, check in daily, and see whether this week is on track"
+        "zh": "为习惯设定每周次数，每日打卡，查看本周的完成情况",
+        "en": "Set a weekly target for each habit, check in daily, and see how this week is going"
       },
       "author": {
         "name": "NextTodo"
