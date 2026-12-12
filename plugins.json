@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "vkboy/nexttodo-checkin-heatmap",
+      "name": {
+        "zh": "打卡热力图",
+        "en": "Check-in Heatmap"
+      },
+      "description": {
+        "zh": "多个项目每日打卡，热力图按连续天数和打卡密度着色",
+        "en": "Daily check-ins for several items, on a heatmap shaded by streak and density"
+      },
+      "author": {
+        "name": "vkboy"
+      },
+      "categories": [
+        "habit",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-12"
+    },
+    {
       "id": "juniexd/nexttodo-pomodoro",
       "name": {
         "zh": "番茄钟",
