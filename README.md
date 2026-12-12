@@ -26,7 +26,7 @@
    - `id` 是仓库的 `所有者/仓库名`，全部小写。
    - `name`、`description`、`author`、`categories`、`screens` 和最新 Release 里的 `plugin.json` 一样；`url` 可以不写。
    - `added` 是加入列表的日期，新加入的排在前面。
-3. GitHub Actions 会下载最新 Release 的 `plugin.zip`，跑 `nexttodo-plugin check --strict`，核对上面这些字段。过了就合并。
+3. GitHub Actions 会下载最新 Release 的 `plugin.zip`，跑 `nexttodo-plugin check --strict`，核对上面这些字段；第一次提 PR 时，要等维护者同意才会跑。维护者合并前会再查一遍，过了就合并。
 
 之后发新版本不用再改这里：NextTodo 自己去仓库取最新的 Release。名字、介绍这些变了，再提一个 PR 改这一项。用了 `nt.experimental` 的插件不收。
 

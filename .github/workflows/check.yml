@@ -1,10 +1,12 @@
 # Each pull request to the list, as README.md#加进列表 says: only on pull requests, the older run of one
-# given new commits stopped. Run by this repository's own workflow and script, not the pull request's,
-# which could change them: what it brings is only read, as data.
+# given new commits stopped. `pull_request`, not `pull_request_target`: the check needs no secrets, and
+# GitHub blocks `pull_request_target` on public repositories by default. The pull request could change
+# this workflow and the script, so its run is feedback for the author only; before merging, the list's
+# own scripts/check.mjs is run on it again.
 name: Check
 
 on:
-  pull_request_target:
+  pull_request:
 
 concurrency:
   group: check-${{ github.event.pull_request.number }}
@@ -17,12 +19,13 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      # The pull request merged into the list, as GitHub makes it, and the list it goes into.
       - uses: actions/checkout@v6
-      # The pull request merged into the list, as GitHub makes it, with the list it goes into.
-      - run: git fetch --no-tags --depth=2 origin "refs/pull/${{ github.event.pull_request.number }}/merge"
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: node scripts/check.mjs FETCH_HEAD
+      - run: node scripts/check.mjs HEAD
         env:
           GITHUB_TOKEN: ${{ github.token }}
