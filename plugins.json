@@ -52,8 +52,8 @@
         "en": "Pomodoro"
       },
       "description": {
-        "zh": "按番茄工作法交替专注和休息，记录每个事项所用的番茄数",
-        "en": "Alternate focus and breaks with the Pomodoro Technique, and count the pomodoros each task takes"
+        "zh": "按番茄工作法交替专注和休息，记录每个事项所用的番茄数；也可用正计时记下一整段学习时长",
+        "en": "Alternate focus and breaks with the Pomodoro Technique, count the pomodoros each task takes, and time a long stretch of study with a stopwatch"
       },
       "author": {
         "name": "NextTodo"
