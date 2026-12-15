@@ -45,7 +45,7 @@ NextTodo 的用户提过、还没人做的插件。想做哪个，先开一个 i
 
 ## 统计
 
-`stats.json` 是每个插件的星标、下载量（最近 100 个 Release 里 `plugin.zip` 的下载次数之和）和最新 Release 的发布时间，NextTodo 的社区列表照它显示和排序。GitHub Actions 每周一统计一次（`.github/workflows/stats.yml`），有变化才提交；PR 不改它。
+NextTodo 的社区列表显示的星标、下载量（最近 100 个 Release 里 `plugin.zip` 的下载次数之和）和最新 Release 的发布时间，由各个服务端自己去 GitHub 数，一天更新一次，不存在这个仓库里。
 
 ## 停用名单
 

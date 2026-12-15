@@ -45,7 +45,7 @@ Plugins NextTodo's users have asked for that nobody has made yet. To make one, o
 
 ## Stats
 
-`stats.json` holds each plugin's stars, downloads (of `plugin.zip` across its latest 100 Releases) and when its latest Release came out, which NextTodo's community list shows and sorts by. GitHub Actions counts them every Monday (`.github/workflows/stats.yml`) and commits only what changed; pull requests leave it alone.
+The stars, downloads (of `plugin.zip` across its latest 100 Releases) and latest Release date in NextTodo's community list are counted by each server from GitHub itself, once a day; they are not kept in this repository.
 
 ## Blocklist
 
