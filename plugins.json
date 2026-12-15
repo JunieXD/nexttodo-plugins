@@ -1,6 +1,30 @@
 {
   "plugins": [
     {
+      "id": "xcvg661/nexttodo-card-payments",
+      "name": {
+        "zh": "信用卡还款",
+        "en": "Card payments"
+      },
+      "description": {
+        "zh": "记下每张信用卡的账单日和还款日，到点提醒",
+        "en": "Keep each card's statement and payment days, and remind you when one is due"
+      },
+      "author": {
+        "name": "xcvg661",
+        "url": "https://github.com/xcvg661"
+      },
+      "categories": [
+        "reminder",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-14"
+    },
+    {
       "id": "vkboy/nexttodo-notion",
       "name": {
         "zh": "Notion 数据库",
