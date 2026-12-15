@@ -43,6 +43,10 @@ Plugins NextTodo's users have asked for that nobody has made yet. To make one, o
 | Checklist progress | How far a description's checklist has got | A badge saying "☑ 2/3", the next step in a details panel with "Done", turning a checklist into tasks |
 | Priorities and quadrants | Tasks sorted by importance and urgency | Priorities as tags, a folder view with the four quadrants |
 
+## Stats
+
+`stats.json` holds each plugin's stars, downloads (of `plugin.zip` across its latest 100 Releases) and when its latest Release came out, which NextTodo's community list shows and sorts by. GitHub Actions counts them every Monday (`.github/workflows/stats.yml`) and commits only what changed; pull requests leave it alone.
+
 ## Blocklist
 
 `blocked.json` lists only versions of plugins confirmed to be malicious. A version on it can't be installed; where it is installed, NextTodo turns it off on every device at its daily check for updates, saying why.
