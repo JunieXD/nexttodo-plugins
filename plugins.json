@@ -1,6 +1,30 @@
 {
   "plugins": [
     {
+      "id": "baceoog/nexttodo-habit",
+      "name": {
+        "zh": "习惯追踪",
+        "en": "Habit Tracker"
+      },
+      "description": {
+        "zh": "支持多种打卡频率和自由打卡，提供自动休息日、习惯强度、年度热力图、连续记录、数值统计及 Loop 数据导入。",
+        "en": "Track habits with flexible schedules, automatic rest days, habit scores, yearly heatmaps, streaks, numeric goals and Loop import."
+      },
+      "author": {
+        "name": "baceoog",
+        "url": "https://github.com/baceoog"
+      },
+      "categories": [
+        "habit",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
       "id": "kasim77/nexttodo-anniversaries-plugin",
       "name": {
         "zh": "纪念日",
