@@ -181,6 +181,51 @@
         "computer"
       ],
       "added": "2026-12-13"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-countdown",
+      "name": {
+        "zh": "倒计时",
+        "en": "Countdown"
+      },
+      "description": {
+        "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
+        "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "reminder",
+        "view"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-tick",
+      "name": {
+        "zh": "记一记",
+        "en": "Tick"
+      },
+      "description": {
+        "zh": "记录洗头、充电、浇花等常做的事，点一下记下今天，就能看到距上次多久",
+        "en": "Log the things you do now and then, see how long since the last time, and check the calendar for the days you did"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "view"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
     }
   ]
 }
