@@ -7,8 +7,8 @@
         "en": "Daily Check-in"
       },
       "description": {
-        "zh": "每天打卡 N 次并设各时段时间，记录打卡时刻，忘记可写备注；到点弹窗提醒，支持提前量与跳过节假日",
-        "en": "Check in N times a day at set times, log each check-in, note misses, with timed reminders, snooze lead and holiday skipping"
+        "zh": "每天多次打卡并记录时间与忘记原因，支持到点提醒。",
+        "en": "Check in multiple times a day with times, notes and reminders."
       },
       "author": {
         "name": "cxynszs1920",
