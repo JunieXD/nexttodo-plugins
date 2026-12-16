@@ -26,7 +26,7 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
    - `id` is the repository's `owner/name`, all in lowercase.
    - `name`, `description`, `author`, `categories` and `screens` are as in the `plugin.json` of the latest Release; `url` may be left out.
    - `added` is the day it joins the list; the newest come first.
-3. GitHub Actions downloads the latest Release's `plugin.zip`, runs `nexttodo-plugin check --strict` and compares the fields above; on your first pull request it waits for a maintainer to let it run. The maintainer checks again before merging, and merges once it passes.
+3. Before opening the pull request, check the latest Release's `plugin.zip` with the newest check tool: `npx --yes @nexttodo/plugin@latest check --strict plugin.zip`. Once it is open, GitHub Actions runs the same check, compares the fields above and shows the result on the pull request within minutes; if it fails, fix what it says (publishing a new Release if the plugin itself needs changing) and push a commit to the pull request to check again. For accounts new to GitHub, the first pull request waits for a maintainer to let it run. The maintainer checks again before merging, and merges once it passes.
 
 New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing the entry. Plugins using `nt.experimental` aren't taken.
 
