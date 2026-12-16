@@ -1,6 +1,30 @@
 {
   "plugins": [
     {
+      "id": "cxynszs1920/nexttodo-daily-checkin",
+      "name": {
+        "zh": "每日打卡",
+        "en": "Daily Check-in"
+      },
+      "description": {
+        "zh": "每天打卡 N 次并设各时段时间，记录打卡时刻，忘记可写备注；到点弹窗提醒，支持提前量与跳过节假日",
+        "en": "Check in N times a day at set times, log each check-in, note misses, with timed reminders, snooze lead and holiday skipping"
+      },
+      "author": {
+        "name": "cxynszs1920",
+        "url": "https://github.com/cxynszs1920"
+      },
+      "categories": [
+        "habit",
+        "reminder"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
       "id": "kasim77/nexttodo-anniversaries-plugin",
       "name": {
         "zh": "纪念日",
