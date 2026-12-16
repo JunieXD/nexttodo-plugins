@@ -24,6 +24,30 @@
       "added": "2026-12-16"
     },
     {
+      "id": "cxynszs1920/nexttodo-daily-checkin",
+      "name": {
+        "zh": "每日打卡",
+        "en": "Daily Check-in"
+      },
+      "description": {
+        "zh": "每天多次打卡并记录时间与忘记原因，支持到点提醒。",
+        "en": "Check in multiple times a day with times, notes and reminders."
+      },
+      "author": {
+        "name": "cxynszs1920",
+        "url": "https://github.com/cxynszs1920"
+      },
+      "categories": [
+        "habit",
+        "reminder"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
       "id": "baceoog/nexttodo-habit",
       "name": {
         "zh": "习惯追踪",
@@ -243,6 +267,31 @@
       },
       "categories": [
         "view"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-shift-calendar",
+      "name": {
+        "zh": "排班日历",
+        "en": "Shift calendar"
+      },
+      "description": {
+        "zh": "自定义班次、颜色与周期轮班的排班月历：一键排一年，统计上班休息并提醒次日班次",
+        "en": "A shift calendar with custom shifts, colours, cycle rota, work/rest stats and a day-before reminder"
+      },
+      "author": {
+        "name": "Meng-Yu-Li",
+        "url": "https://github.com/Meng-Yu-Li"
+      },
+      "categories": [
+        "view",
+        "reminder",
+        "tool"
       ],
       "screens": [
         "phone",
