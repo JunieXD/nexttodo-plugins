@@ -26,7 +26,8 @@
    - `id` 是仓库的 `所有者/仓库名`，全部小写。
    - `name`、`description`、`author`、`categories`、`screens` 和最新 Release 里的 `plugin.json` 一样；`url` 可以不写。
    - `added` 是加入列表的日期，新加入的排在前面。
-3. 提 PR 前，先用最新的检查工具查一遍最新 Release 的 `plugin.zip`：`npx --yes @nexttodo/plugin@latest check --strict plugin.zip`。提 PR 后，GitHub Actions 会做同样的检查，再核对上面这些字段，几分钟内在 PR 上给出结果；没过的按提示改好（要改插件的，先发新的 Release），再往 PR 推一个提交，就会重新检查。GitHub 新注册的账号第一次提 PR，要等维护者同意才会跑。维护者合并前会再查一遍，过了就合并。
+3. 提 PR 前，先用最新的检查工具查一遍最新 Release 的 `plugin.zip`：`npx --yes @nexttodo/plugin@latest check --strict plugin.zip`。提 PR 后，GitHub Actions 会做同样的检查，再核对上面这些字段，几分钟内在 PR 上给出结果；没过的按提示改好（要改插件的，先发新的 Release），再往 PR 推一个提交，就会重新检查。GitHub 新注册的账号第一次提 PR，要等维护者同意才会跑。
+4. 检查过了的（草稿等转成正式的 PR 之后），同时满足这些就自动合并：插件不联网；整个包里按文本搜不到 `eval`、`new Function`、`import(`、带 `src` 的 `<script>`、`window.top`/`parent`/`opener`、`window.location`、`location.href` 这类写法；名字和列表里别的插件不同；只加或改自己仓库的那一项，插件不在停用名单上（哪怕只停用了旧版本）；提 PR 的 GitHub 账号注册满 30 天。不满足的由维护者看过再合并，不用另外做什么。
 
 之后发新版本不用再改这里：NextTodo 自己去仓库取最新的 Release。名字、介绍这些变了，再提一个 PR 改这一项。用了 `nt.experimental` 的插件不收。
 

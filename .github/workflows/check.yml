@@ -1,12 +1,14 @@
 # Each pull request to the list, as README.md#加进列表 says: only on pull requests, the older run of one
 # given new commits stopped. `pull_request`, not `pull_request_target`: the check needs no secrets, and
 # GitHub blocks `pull_request_target` on public repositories by default. The pull request could change
-# this workflow and the script, so its run is feedback for the author only; before merging, the list's
-# own scripts/check.mjs is run on it again.
+# this workflow and the script, so its run is feedback for the author only; before merging, merge.yml or
+# the maintainer runs the list's own scripts/check.mjs on it again.
 name: Check
 
 on:
   pull_request:
+    # ready_for_review too: a draft can't be merged, so the merge workflow waits for the check after it.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
   group: check-${{ github.event.pull_request.number }}

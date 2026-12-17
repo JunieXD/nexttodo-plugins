@@ -2,13 +2,18 @@
 // them, and each plugin added or changed has a latest Release whose plugin.zip passes
 // `nexttodo-plugin check --strict` and says what its entry says. Run with the commit merging the pull
 // request into the list; it only reads that commit's files.
+//
+// With `--author <login> --title <file>` (the merge workflow), it then decides whether the pull request
+// may be merged without a maintainer (NextTodo's docs/design/plugins.md#安装和更新, 自动合并) and, if so,
+// writes the merge commit's title to the file; otherwise it says why and writes nothing.
 
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 
-const merged = process.argv[2];
+const { positionals: [merged], values: args } = parseArgs({ allowPositionals: true, options: { author: { type: "string" }, title: { type: "string" } } });
 const problems = [];
 const problem = (text) => problems.push(text);
 
@@ -102,12 +107,16 @@ async function released(p) {
   for (const field of ["categories", "screens"]) {
     if (!same(sorted(p[field]), sorted(m[field]))) problem(`${p.id}: ${field} 和 ${release.tag_name} 的 plugin.json 不一致`);
   }
+  return { zip, m };
 }
 
 const before = new Map(read("plugins.json", base).plugins.map((p) => [p.id, JSON.stringify(p)]));
+/** The entries added or changed, with their checked Release. */
+const changes = [];
 for (const p of right.filter((p) => before.get(p.id) !== JSON.stringify(p))) {
   console.log(`检查 ${p.id}`);
-  await released(p).catch((e) => problem(`${p.id}: ${e.message}`));
+  const release = await released(p).catch((e) => problem(`${p.id}: ${e.message}`));
+  if (release) changes.push({ p, ...release });
 }
 
 if (problems.length) {
@@ -115,3 +124,44 @@ if (problems.length) {
   process.exit(1);
 }
 console.log("✓ 列表的格式对，加进来和改过的插件都通过了检查");
+
+/** Code fetched or built at run time, or reaching out of the plugin's frame; by text, so lookalikes count too. */
+const RISKY = /\beval\s*\(|\bnew\s+Function\b|\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\.(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)\s*\.|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/;
+
+/** Why the pull request by `author` needs a maintainer; empty when it may be merged as it is. */
+async function needsMaintainer(author) {
+  const reasons = [];
+  if (!changes.length) reasons.push("没有加进或改动哪一项");
+  const removed = [...before.keys()].filter((id) => !ids.includes(id));
+  if (removed.length) reasons.push(`删掉了 ${removed.join("、")}`);
+  const blockedIds = block.blocked.map((b) => b.id);
+  const names = (p) => [p.name.zh, p.name.en].map((n) => n.trim().toLowerCase());
+  for (const { p, zip, m } of changes) {
+    // The Chinese name goes into the merge commit's title, which can't carry control characters.
+    if (/\p{Cc}/u.test(p.name.zh)) reasons.push(`${p.id}: 中文名里有控制字符`);
+    if (p.id.split("/")[0] !== author.toLowerCase()) reasons.push(`${p.id}: 仓库所有者不是提 PR 的 ${author}`);
+    if (blockedIds.includes(p.id)) reasons.push(`${p.id}: 在停用名单上`);
+    if (m.network?.length || m.permissions?.includes("network")) reasons.push(`${p.id}: 要联网`);
+    // All files, not chosen by name: unzip takes names as wildcards, so a file could slip past a list.
+    const risky = execFileSync("unzip", ["-p", zip], { encoding: "latin1", maxBuffer: 64 << 20 }).match(RISKY);
+    if (risky) reasons.push(`${p.id}: 包里有 ${risky[0]}`);
+    const others = plugins.filter((o) => o.id !== p.id).flatMap(names);
+    if (names(p).some((n) => others.includes(n))) reasons.push(`${p.id}: 名字和列表里别的插件相同`);
+  }
+  const days = (Date.now() - Date.parse((await github(`/users/${author}`)).created_at)) / 86_400_000;
+  if (days < 30) reasons.push(`${author} 的 GitHub 账号注册不满 30 天`);
+  return reasons;
+}
+
+if (args.author) {
+  const reasons = await needsMaintainer(args.author);
+  const title = changes.map(({ p }) => (before.has(p.id) ? `更新${p.name.zh}的介绍（${p.id}）` : `加入${p.name.zh}（${p.id}）`)).join("和");
+  // The title reaches `gh pr merge` through an environment variable, which has a size limit.
+  if (title.length > 1000) reasons.push("合并的标题超过 1000 字");
+  if (reasons.length) {
+    for (const text of reasons) console.log(`· 留给维护者：${text}`);
+  } else {
+    writeFileSync(args.title, title);
+    console.log(`✓ 可以自动合并：${title}`);
+  }
+}
