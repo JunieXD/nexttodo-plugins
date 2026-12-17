@@ -5,6 +5,11 @@
   "description": "The community plugin list of NextTodo, and the check its pull requests get",
   "license": "MIT",
   "type": "module",
+  "files": [
+    "scripts",
+    "plugins.json",
+    "blocked.json"
+  ],
   "bin": {
     "nexttodo-plugins": "scripts/cli.mjs"
   },
