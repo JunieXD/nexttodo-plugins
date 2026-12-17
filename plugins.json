@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "suibing06/nexttodo-daily-fortune",
+      "name": {
+        "zh": "今日运势",
+        "en": "Daily Fortune"
+      },
+      "description": {
+        "zh": "每天一签：宜忌、气运值和今日幸运任务，仅供娱乐",
+        "en": "A daily fortune with do's and don'ts, a luck score and a lucky task — just for fun"
+      },
+      "author": {
+        "name": "suibing06",
+        "url": "https://github.com/suibing06"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-17"
+    },
+    {
       "id": "suibing06/nexttodo-plan-templates",
       "name": {
         "zh": "计划模板",
