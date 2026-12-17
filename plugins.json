@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "oahgnoh/nexttodo-allenoverview",
+      "name": {
+        "zh": "概览组件",
+        "en": "Overview widgets"
+      },
+      "description": {
+        "zh": "“接下来”顶部的两张只读卡片：概览数字条与完成热力图，可分别开关",
+        "en": "Two read-only, switchable cards at the top of Next: an overview strip and a completion heatmap"
+      },
+      "author": {
+        "name": "Oahgnoh",
+        "url": "https://github.com/Oahgnoh"
+      },
+      "categories": [
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-17"
+    },
+    {
       "id": "suibing06/nexttodo-spaced-review",
       "name": {
         "zh": "复习计划",
