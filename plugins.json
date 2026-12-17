@@ -298,6 +298,29 @@
         "computer"
       ],
       "added": "2026-12-16"
+    },
+    {
+      "id": "supershinningfinger/leave-planner",
+      "name": {
+        "zh": "调休编排",
+        "en": "Leave Planner"
+      },
+      "description": {
+        "zh": "用日历安排加班、调休、请假、迟到与旷工，并自动生成调休待办",
+        "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
+      },
+      "author": {
+        "name": "Myisking"
+      },
+      "categories": [
+        "tool",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
     }
   ]
 }
