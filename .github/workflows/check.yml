@@ -1,13 +1,13 @@
 # Each pull request to the list, as README.md#加进列表 says: only on pull requests, the older run of one
 # given new commits stopped. `pull_request`, not `pull_request_target`: the check needs no secrets, and
 # GitHub blocks `pull_request_target` on public repositories by default. The pull request could change
-# this workflow and the script, so its run is feedback for the author only; before merging, merge.yml or
-# the maintainer runs the list's own scripts/check.mjs on it again.
+# this workflow and the scripts, so its run is the author's quick feedback only; review.yml then checks it
+# again with the list's own scripts, replies and merges.
 name: Check
 
 on:
   pull_request:
-    # ready_for_review too: a draft can't be merged, so the merge workflow waits for the check after it.
+    # ready_for_review too: a draft can't be merged, so the review waits for the check after it.
     types: [opened, synchronize, reopened, ready_for_review]
 
 concurrency:
@@ -20,14 +20,18 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       # The pull request merged into the list, as GitHub makes it, and the list it goes into.
       - uses: actions/checkout@v6
         with:
           fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: node scripts/check.mjs HEAD
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/check.mjs HEAD --author "$AUTHOR"
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}

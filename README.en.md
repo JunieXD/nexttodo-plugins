@@ -8,8 +8,11 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
 
 ## Adding a plugin
 
+Getting listed is automatic: once you open a pull request, a program checks it and replies on it within minutes. If it fails, the reply says why and how to fix it, and pushing the fix checks it again; if it meets the conditions below, it is merged automatically.
+
 1. Keep the plugin in a public GitHub repository of its own, its latest Release with a `plugin.zip` asset; the [plugin template](https://github.com/JunieXD/nexttodo-plugin-template) makes one for each tag.
-2. Open a pull request changing only `plugins.json`, with an entry in `plugins`:
+2. Check first: `npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check your-name/repository` (needs Node 22.12 or later and Git; npm 12 and later fetch from GitHub only with `--allow-git=root`). It reads the `plugin.json` of the latest Release, prints the entry to add to the list, checks it by the same rules as pull requests, and says whether it would be merged automatically, and if not, why and how to fix it.
+3. Open a pull request changing only `plugins.json`, with the entry it printed at the top of `plugins`. Written by hand, it looks like this:
 
    ```json
    {
@@ -26,8 +29,16 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
    - `id` is the repository's `owner/name`, all in lowercase.
    - `name`, `description`, `author`, `categories` and `screens` are as in the `plugin.json` of the latest Release; `url` may be left out.
    - `added` is the day it joins the list; the newest come first.
-3. Before opening the pull request, check the latest Release's `plugin.zip` with the newest check tool: `npx --yes @nexttodo/plugin@latest check --strict plugin.zip`. Once it is open, GitHub Actions runs the same check, compares the fields above and shows the result on the pull request within minutes; if it fails, fix what it says (publishing a new Release if the plugin itself needs changing) and push a commit to the pull request to check again. For accounts new to GitHub, the first pull request waits for a maintainer to let it run.
-4. Once the check passes (for a draft, after it's marked ready for review), the pull request is merged automatically if the plugin doesn't use the network; a text search of the whole package finds nothing like `eval`, `new Function`, `import(`, `<script>` with `src`, `window.top`/`parent`/`opener`, `window.location` or `location.href`; its name differs from every other plugin in the list; it only adds or changes the entry for your own repository, and the plugin isn't on the blocklist (even for an old version only); and your GitHub account is at least 30 days old. Otherwise a maintainer looks at it before merging; there's nothing else you need to do.
+4. Wait for the reply. Once the pull request's check has run, a bot replies on it:
+   - **Not passed**: what is wrong and how to fix it, item by item. Push a commit with the fix to the pull request and it is checked again; publish a new Release first if the plugin itself needs changing.
+   - **Passed and merged**: it shows up in NextTodo's "Add plugin" within an hour.
+   - **Passed, a maintainer will take a look**: why; fix what has a fix if you like, the rest waits for a maintainer, with nothing else for you to do.
+   - **Conflicts with main**: main got new commits after the check that conflict with yours. Bring your branch up to date with main and push again.
+   - **The check didn't finish**: most likely a passing problem at GitHub; a maintainer will look, with nothing for you to do.
+
+It is merged automatically when all of these hold: the plugin doesn't use the network; a text search of the whole package finds nothing like `eval`, `new Function`, `import(`, `<script>` with `src`, `window.top`/`parent`/`opener`, `window.location` or `location.href`; its name differs from every other plugin in the list; it only adds or changes the entry for your own repository, and the plugin isn't on the blocklist (even for an old version only); and your GitHub account is at least 30 days old.
+
+Also: a draft gets the check too, but the reply and the merge only once it's marked ready for review; a pull request that already conflicts with main when opened or pushed isn't checked by GitHub and gets no reply, so bring your branch up to date with main first; for accounts new to GitHub, the first pull request waits for a maintainer to let it run; a pull request adds or changes at most 5 entries; when one person has more than 3 pull requests open, the later ones wait for a maintainer.
 
 New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing the entry. Plugins using `nt.experimental` aren't taken.
 

@@ -1,0 +1,175 @@
+# Reviews each pull request to the list after its Check, replies with the result and merges it when it may be
+# merged without a maintainer (NextTodo's docs/design/plugins.md#安装和更新, 自动审查). `workflow_run` runs
+# this file and the scripts as they are on main, so the pull request can't change them; its files are only read
+# as data. `pull_request_target` would do too, but GitHub blocks it on public repositories by default and it
+# skips the approval new GitHub accounts need. The first job only reads; the second, which can write, only
+# comments and merges.
+name: Review
+
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions: {}
+
+# One review of a commit at a time. A review of an older commit runs on, but the reply job drops its result once
+# it sees the pull request has moved on.
+concurrency:
+  group: review-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event.workflow_run.event == 'pull_request' && contains(fromJSON('["success", "failure", "timed_out"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pr: ${{ steps.find.outputs.pr }}
+      verdict: ${{ steps.find.outputs.verdict || steps.check.outputs.verdict }}
+      title: ${{ steps.check.outputs.title }}
+      body: ${{ steps.check.outputs.body }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # Its own step, so the pull request still gets a reply when the check after it fails or runs out of time.
+      - id: find
+        run: |
+          # The open pull requests, oldest first. A fork's isn't in the event, so this one is found by its
+          # branch; with how many its author opened before it, of which only the first 3 get reviewed.
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls?state=open&sort=created&direction=asc&per_page=100" > "$RUNNER_TEMP/pulls.json"
+          read -r pr author earlier <<< "$(jq -r --arg sha "$HEAD_SHA" --arg head "$HEAD" '
+            add // [] | . as $open
+            | first(.[] | select(.head.sha == $sha and .head.label == $head and (.draft | not))) as $pr
+            | [$open[] | select(.user.login == $pr.user.login and .number < $pr.number)] | length
+            | "\($pr.number) \($pr.user.login) \(.)"' "$RUNNER_TEMP/pulls.json")"
+          if [ -z "$pr" ]; then echo "PR 已关闭、是草稿，或检查后又推了新提交"; exit 0; fi
+          if [ "$earlier" -ge 3 ]; then echo "$author 同时开着的 PR 超过 3 个，这个留给维护者"; exit 0; fi
+          # From here on it gets a reply: one saying the check didn't finish, if nothing below says more.
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+          if ! git fetch -q --no-tags --depth=2 origin "refs/pull/$pr/merge"; then
+            # No merge commit: main moved on and they conflict, or GitHub is still working it out.
+            [ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr" --jq .mergeable)" = false ] || exit 1
+            echo "verdict=conflict" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A newer commit: the reply job sees it too and drops this result.
+          if [ "$(git rev-parse FETCH_HEAD^2)" != "$HEAD_SHA" ]; then echo "检查后又推了新提交"; exit 0; fi
+          echo "author=$author" >> "$GITHUB_OUTPUT"
+      - if: steps.find.outputs.author
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - if: steps.find.outputs.author
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: steps.find.outputs.author
+        id: check
+        env:
+          AUTHOR: ${{ steps.find.outputs.author }}
+        run: |
+          node scripts/check.mjs FETCH_HEAD --author "$AUTHOR" --out "$RUNNER_TEMP/review"
+          # The title and the reply quote the pull request, so they go as base64: a line break in them can't
+          # add outputs.
+          {
+            echo "verdict=$(cat "$RUNNER_TEMP/review/verdict")"
+            echo "title=$(base64 -w0 "$RUNNER_TEMP/review/title")"
+            echo "body=$(base64 -w0 "$RUNNER_TEMP/review/body.md")"
+          } >> "$GITHUB_OUTPUT"
+
+  reply:
+    needs: check
+    if: ${{ !cancelled() && needs.check.outputs.pr }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ needs.check.outputs.pr }}
+      VERDICT: ${{ needs.check.outputs.verdict }}
+      TITLE: ${{ needs.check.outputs.title }}
+      BODY: ${{ needs.check.outputs.body }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      MAINTAINER: JunieXD
+    steps:
+      - run: |
+          # The pull request as it is now (on the last page, fetched last), and all its comments.
+          gh api graphql --paginate --slurp -F pr="$PR" -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" -f query='
+            query($owner: String!, $name: String!, $pr: Int!, $endCursor: String) {
+              repository(owner: $owner, name: $name) {
+                pullRequest(number: $pr) {
+                  headRefOid
+                  state
+                  isDraft
+                  comments(first: 100, after: $endCursor) {
+                    nodes { id isMinimized body author { login } }
+                    pageInfo { hasNextPage endCursor }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/pr.json"
+          read -r head state draft <<< "$(jq -r '.[-1].data.repository.pullRequest | "\(.headRefOid) \(.state) \(.isDraft)"' "$RUNNER_TEMP/pr.json")"
+          moved() {
+            [ "$1" != "$HEAD_SHA" ] || [ "$2" != OPEN ] || [ "$3" = true ] || return 1
+            echo "PR 在检查之后变了（新提交、关闭或转成草稿），这个结果不再回复"
+          }
+          moved "$head" "$state" "$draft" && exit 0
+          # This workflow's earlier replies: hidden as outdated once the new one is up. Each starts with a marker,
+          # ": called" when it called the maintainer, who is called once a pull request.
+          jq '[.[].data.repository.pullRequest.comments.nodes[]
+            | select((.author.login == "github-actions" or .author.login == "github-actions[bot]") and (.body | startswith("<!-- nexttodo-plugins review")))]' \
+            "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/ours.json"
+          hide=$(jq -r '.[] | select(.isMinimized | not) | .id' "$RUNNER_TEMP/ours.json")
+          called=$(jq '[.[] | select(.body | startswith("<!-- nexttodo-plugins review: called -->"))] | length' "$RUNNER_TEMP/ours.json")
+
+          call=0
+          failed=0
+          conflict=$(printf '%s\n\n%s' '**和 main 冲突**（conflicts with main）' \
+            '请把分支更新到最新的 main（解决 plugins.json 里的冲突）再推一次，会重新检查。')
+          case "$VERDICT" in
+            merge)
+              if gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --subject "$(base64 -d <<< "$TITLE")" --body "" --match-head-commit "$HEAD_SHA"; then
+                body=$(base64 -d <<< "$BODY")
+              else
+                # Merging fails too when the pull request moved on in the meantime: then the newer check replies.
+                # Assigned first: inside `read <<<` a failing query wouldn't stop the job.
+                now=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json headRefOid,state,isDraft,mergeable \
+                  --jq '"\(.headRefOid) \(.state) \(.isDraft) \(.mergeable)"')
+                read -r now_head now_state now_draft mergeable <<< "$now"
+                moved "$now_head" "$now_state" "$now_draft" && exit 0
+                failed=1
+                if [ "$mergeable" = CONFLICTING ]; then
+                  body=$conflict
+                else
+                  body=$(printf '%s\n\n%s' '**检查通过，但自动合并没成功**（passed, but merging failed）' '维护者会看，你不用做什么。')
+                  call=1
+                fi
+              fi ;;
+            fail) body=$(base64 -d <<< "$BODY") ;;
+            maintainer) body=$(base64 -d <<< "$BODY"); call=1 ;;
+            conflict) body=$conflict ;;
+            *)
+              body=$(printf '%s\n\n%s' '**检查没能完成**（the check didn'"'"'t finish）' '维护者会看，你不用做什么。')
+              call=1 ;;
+          esac
+          marker='<!-- nexttodo-plugins review -->'
+          if [ "$call" = 1 ] && [ "$called" = 0 ]; then
+            marker='<!-- nexttodo-plugins review: called -->'
+            body=$(printf '@%s 请看一下这个 PR。\n\n%s' "$MAINTAINER" "$body")
+          fi
+          printf '%s\n%s\n' "$marker" "$body" | gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body-file -
+          for id in $hide; do
+            gh api graphql -f id="$id" -f query='mutation($id: ID!) { minimizeComment(input: {subjectId: $id, classifier: OUTDATED}) { clientMutationId } }' > /dev/null
+          done
+          exit "$failed"
