@@ -1,396 +1,396 @@
 {
-  "plugins": [
-    {
-      "id": "oahgnoh/nexttodo-allenoverview",
-      "name": {
-        "zh": "概览组件",
-        "en": "Overview widgets"
-      },
-      "description": {
-        "zh": "“接下来”顶部的两张只读卡片：概览数字条与完成热力图，可分别开关",
-        "en": "Two read-only, switchable cards at the top of Next: an overview strip and a completion heatmap"
-      },
-      "author": {
-        "name": "Oahgnoh",
-        "url": "https://github.com/Oahgnoh"
-      },
-      "categories": [
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-17"
-    },
-    {
-      "id": "suibing06/nexttodo-spaced-review",
-      "name": {
-        "zh": "复习计划",
-        "en": "Spaced Review"
-      },
-      "description": {
-        "zh": "学完一个知识点，按遗忘曲线自动生成逐轮复习的事项链",
-        "en": "Turn a topic you learned into a chain of review tasks spaced along the forgetting curve"
-      },
-      "author": {
-        "name": "suibing06",
-        "url": "https://github.com/suibing06"
-      },
-      "categories": [
-        "view",
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-17"
-    },
-    {
-      "id": "oahgnoh/nexttodo-allencountdown",
-      "name": {
-        "zh": "倒数纪念日",
-        "en": "Countdown & Anniversary"
-      },
-      "description": {
-        "zh": "记录重要的日子",
-        "en": "Track important dates"
-      },
-      "author": {
-        "name": "Oahgnoh"
-      },
-      "categories": [
-        "view",
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "cxynszs1920/nexttodo-daily-checkin",
-      "name": {
-        "zh": "每日打卡",
-        "en": "Daily Check-in"
-      },
-      "description": {
-        "zh": "每天多次打卡并记录时间与忘记原因，支持到点提醒。",
-        "en": "Check in multiple times a day with times, notes and reminders."
-      },
-      "author": {
-        "name": "cxynszs1920",
-        "url": "https://github.com/cxynszs1920"
-      },
-      "categories": [
-        "habit",
-        "reminder"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "baceoog/nexttodo-habit",
-      "name": {
-        "zh": "习惯追踪",
-        "en": "Habit Tracker"
-      },
-      "description": {
-        "zh": "支持灵活计划、自由打卡、习惯强度、年度热力图及 Loop 数据导入。",
-        "en": "Track habits with flexible schedules, optional check-ins, habit scores, yearly heatmaps and Loop import."
-      },
-      "author": {
-        "name": "baceoog",
-        "url": "https://github.com/baceoog"
-      },
-      "categories": [
-        "habit",
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "kasim77/nexttodo-anniversaries-plugin",
-      "name": {
-        "zh": "纪念日",
-        "en": "Anniversaries"
-      },
-      "description": {
-        "zh": "集中管理生日、纪念日、倒计时、节日和生命日。支持农历与公历、正计时与倒计时切换、年龄生肖星座，并让每个日子在 NextTodo 日历上如期出现。",
-        "en": "Keep birthdays, anniversaries, countdowns, festivals and life days in one place. Solar or lunar calendar, counting up or down, with age, zodiac and constellation, and each day shown on the NextTodo calendar."
-      },
-      "author": {
-        "name": "zzf_allen"
-      },
-      "categories": [
-        "reminder",
-        "view"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-15"
-    },
-    {
-      "id": "xcvg661/nexttodo-card-payments",
-      "name": {
-        "zh": "信用卡还款",
-        "en": "Card payments"
-      },
-      "description": {
-        "zh": "记下每张信用卡的账单日和还款日，到点提醒",
-        "en": "Keep each card's statement and payment days, and remind you when one is due"
-      },
-      "author": {
-        "name": "xcvg661",
-        "url": "https://github.com/xcvg661"
-      },
-      "categories": [
-        "reminder",
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-14"
-    },
-    {
-      "id": "vkboy/nexttodo-notion",
-      "name": {
-        "zh": "Notion 数据库",
-        "en": "Notion Database"
-      },
-      "description": {
-        "zh": "连接 Notion 数据库：把未完成条目的「时间」（开始→开始、结束→截止）和「文件夹」（单选 Select，自动识别并命中同名文件夹）导入为 NextTodo 事项，并在开始时自动加提醒；开始/截止双向同步，完成后回写 Notion；已完成的条目折叠显示",
-        "en": "Connect a Notion database: import unfinished pages as tasks, taking the Time start/end as the task's start/due and the Folder (single-select, auto-detected by name) as its folder, adding a reminder at the start; keep start/due in sync both ways, write completion back to Notion; finished pages are collapsible"
-      },
-      "author": {
-        "name": "vkboy"
-      },
-      "categories": [
-        "integration"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-13"
-    },
-    {
-      "id": "vkboy/nexttodo-checkin-heatmap",
-      "name": {
-        "zh": "打卡热力图",
-        "en": "Check-in Heatmap"
-      },
-      "description": {
-        "zh": "多个项目每日打卡，热力图按连续天数和打卡密度着色",
-        "en": "Daily check-ins for several items, on a heatmap shaded by streak and density"
-      },
-      "author": {
-        "name": "vkboy"
-      },
-      "categories": [
-        "habit",
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-12"
-    },
-    {
-      "id": "juniexd/nexttodo-pomodoro",
-      "name": {
-        "zh": "番茄钟",
-        "en": "Pomodoro"
-      },
-      "description": {
-        "zh": "按番茄工作法交替专注和休息，记录每个事项的番茄数，也可正计时",
-        "en": "Alternate focus and breaks with the Pomodoro Technique, count each task's pomodoros, or time with a stopwatch"
-      },
-      "author": {
-        "name": "NextTodo"
-      },
-      "categories": [
-        "focus"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-10"
-    },
-    {
-      "id": "juniexd/nexttodo-habits",
-      "name": {
-        "zh": "习惯打卡",
-        "en": "Habits"
-      },
-      "description": {
-        "zh": "为习惯设定每周次数，每日打卡，查看本周的完成情况",
-        "en": "Set a weekly target for each habit, check in daily, and see how this week is going"
-      },
-      "author": {
-        "name": "NextTodo"
-      },
-      "categories": [
-        "habit"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-10"
-    },
-    {
-      "id": "alexshyxie/nexttodo-birthday",
-      "name": {
-        "zh": "生日纪念日",
-        "en": "Birthdays"
-      },
-      "description": {
-        "zh": "给事项标出周年：用「设为生日/纪念日」菜单填年份，事项行上显示「66 岁 / 16 周年」小标签，支持农历和公历的按年重复事项。",
-        "en": "Mark tasks with their years: pick “Mark as anniversary” and enter a year, and the task row shows a badge like “66 y/o”; for yearly repeats, lunar or solar."
-      },
-      "author": {
-        "name": "新奥尔良烤乳猪"
-      },
-      "categories": [
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-13"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-countdown",
-      "name": {
-        "zh": "倒计时",
-        "en": "Countdown"
-      },
-      "description": {
-        "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
-        "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
-      },
-      "author": {
-        "name": "Meng-Yu-Li"
-      },
-      "categories": [
-        "reminder",
-        "view"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-tick",
-      "name": {
-        "zh": "记一记",
-        "en": "Tick"
-      },
-      "description": {
-        "zh": "记录洗头、充电、浇花等常做的事，点一下记下今天，就能看到距上次多久",
-        "en": "Log the things you do now and then, see how long since the last time, and check the calendar for the days you did"
-      },
-      "author": {
-        "name": "Meng-Yu-Li"
-      },
-      "categories": [
-        "view"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-shift-calendar",
-      "name": {
-        "zh": "排班日历",
-        "en": "Shift calendar"
-      },
-      "description": {
-        "zh": "自定义班次、颜色与周期轮班的排班月历：一键排一年，统计上班休息并提醒次日班次",
-        "en": "A shift calendar with custom shifts, colours, cycle rota, work/rest stats and a day-before reminder"
-      },
-      "author": {
-        "name": "Meng-Yu-Li",
-        "url": "https://github.com/Meng-Yu-Li"
-      },
-      "categories": [
-        "view",
-        "reminder",
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "supershinningfinger/leave-planner",
-      "name": {
-        "zh": "调休编排",
-        "en": "Leave Planner"
-      },
-      "description": {
-        "zh": "用日历安排加班、调休、请假、迟到与旷工，并自动生成调休待办",
-        "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
-      },
-      "author": {
-        "name": "Myisking"
-      },
-      "categories": [
-        "tool",
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "cxynszs1920/nexttodo-progress-bar",
-      "name": {
-        "zh": "进度条",
-        "en": "Progress"
-      },
-      "description": {
-        "zh": "从已有事项计算今日、全部、各文件夹的完成进度与趋势",
-        "en": "Today, overall and per-folder completion progress and trends from your tasks"
-      },
-      "author": {
-        "name": "cxynszs1920",
-        "url": "https://github.com/cxynszs1920"
-      },
-      "categories": [
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-17"
-    }
-  ]
+    "plugins": [
+        {
+            "id": "oahgnoh/nexttodo-allenoverview",
+            "name": {
+                "zh": "概览组件",
+                "en": "Overview widgets"
+            },
+            "description": {
+                "zh": "“接下来”顶部的两张只读卡片：概览数字条与完成热力图，可分别开关",
+                "en": "Two read-only, switchable cards at the top of Next: an overview strip and a completion heatmap"
+            },
+            "author": {
+                "name": "Oahgnoh",
+                "url": "https://github.com/Oahgnoh"
+            },
+            "categories": [
+                "stats"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-17"
+        },
+        {
+            "id": "suibing06/nexttodo-spaced-review",
+            "name": {
+                "zh": "复习计划",
+                "en": "Spaced Review"
+            },
+            "description": {
+                "zh": "学完一个知识点，按遗忘曲线自动生成逐轮复习的事项链",
+                "en": "Turn a topic you learned into a chain of review tasks spaced along the forgetting curve"
+            },
+            "author": {
+                "name": "suibing06",
+                "url": "https://github.com/suibing06"
+            },
+            "categories": [
+                "view",
+                "tool"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-17"
+        },
+        {
+            "id": "oahgnoh/nexttodo-allencountdown",
+            "name": {
+                "zh": "倒数纪念日",
+                "en": "Countdown & Anniversary"
+            },
+            "description": {
+                "zh": "记录重要的日子",
+                "en": "Track important dates"
+            },
+            "author": {
+                "name": "Oahgnoh"
+            },
+            "categories": [
+                "view",
+                "tool"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "cxynszs1920/nexttodo-daily-checkin",
+            "name": {
+                "zh": "每日打卡",
+                "en": "Daily Check-in"
+            },
+            "description": {
+                "zh": "每天多次打卡并记录时间与忘记原因，支持到点提醒。",
+                "en": "Check in multiple times a day with times, notes and reminders."
+            },
+            "author": {
+                "name": "cxynszs1920",
+                "url": "https://github.com/cxynszs1920"
+            },
+            "categories": [
+                "habit",
+                "reminder"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "baceoog/nexttodo-habit",
+            "name": {
+                "zh": "习惯追踪",
+                "en": "Habit Tracker"
+            },
+            "description": {
+                "zh": "支持灵活计划、自由打卡、习惯强度、年度热力图及 Loop 数据导入。",
+                "en": "Track habits with flexible schedules, optional check-ins, habit scores, yearly heatmaps and Loop import."
+            },
+            "author": {
+                "name": "baceoog",
+                "url": "https://github.com/baceoog"
+            },
+            "categories": [
+                "habit",
+                "stats"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "kasim77/nexttodo-anniversaries-plugin",
+            "name": {
+                "zh": "纪念日",
+                "en": "Anniversaries"
+            },
+            "description": {
+                "zh": "集中管理生日、纪念日、倒计时、节日和生命日。支持农历与公历、正计时与倒计时切换、年龄生肖星座，并让每个日子在 NextTodo 日历上如期出现。",
+                "en": "Keep birthdays, anniversaries, countdowns, festivals and life days in one place. Solar or lunar calendar, counting up or down, with age, zodiac and constellation, and each day shown on the NextTodo calendar."
+            },
+            "author": {
+                "name": "zzf_allen"
+            },
+            "categories": [
+                "reminder",
+                "view"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-15"
+        },
+        {
+            "id": "xcvg661/nexttodo-card-payments",
+            "name": {
+                "zh": "信用卡还款",
+                "en": "Card payments"
+            },
+            "description": {
+                "zh": "记下每张信用卡的账单日和还款日，到点提醒",
+                "en": "Keep each card's statement and payment days, and remind you when one is due"
+            },
+            "author": {
+                "name": "xcvg661",
+                "url": "https://github.com/xcvg661"
+            },
+            "categories": [
+                "reminder",
+                "tool"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-14"
+        },
+        {
+            "id": "vkboy/nexttodo-notion",
+            "name": {
+                "zh": "Notion 数据库",
+                "en": "Notion Database"
+            },
+            "description": {
+                "zh": "连接 Notion 数据库：把未完成条目的「时间」（开始→开始、结束→截止）和「文件夹」（单选 Select，自动识别并命中同名文件夹）导入为 NextTodo 事项，并在开始时自动加提醒；开始/截止双向同步，完成后回写 Notion；已完成的条目折叠显示",
+                "en": "Connect a Notion database: import unfinished pages as tasks, taking the Time start/end as the task's start/due and the Folder (single-select, auto-detected by name) as its folder, adding a reminder at the start; keep start/due in sync both ways, write completion back to Notion; finished pages are collapsible"
+            },
+            "author": {
+                "name": "vkboy"
+            },
+            "categories": [
+                "integration"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-13"
+        },
+        {
+            "id": "vkboy/nexttodo-checkin-heatmap",
+            "name": {
+                "zh": "打卡热力图",
+                "en": "Check-in Heatmap"
+            },
+            "description": {
+                "zh": "多个项目每日打卡，热力图按连续天数和打卡密度着色",
+                "en": "Daily check-ins for several items, on a heatmap shaded by streak and density"
+            },
+            "author": {
+                "name": "vkboy"
+            },
+            "categories": [
+                "habit",
+                "stats"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-12"
+        },
+        {
+            "id": "juniexd/nexttodo-pomodoro",
+            "name": {
+                "zh": "番茄钟",
+                "en": "Pomodoro"
+            },
+            "description": {
+                "zh": "按番茄工作法交替专注和休息，记录每个事项的番茄数，也可正计时",
+                "en": "Alternate focus and breaks with the Pomodoro Technique, count each task's pomodoros, or time with a stopwatch"
+            },
+            "author": {
+                "name": "NextTodo"
+            },
+            "categories": [
+                "focus"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-10"
+        },
+        {
+            "id": "juniexd/nexttodo-habits",
+            "name": {
+                "zh": "习惯打卡",
+                "en": "Habits"
+            },
+            "description": {
+                "zh": "为习惯设定每周次数，每日打卡，查看本周的完成情况",
+                "en": "Set a weekly target for each habit, check in daily, and see how this week is going"
+            },
+            "author": {
+                "name": "NextTodo"
+            },
+            "categories": [
+                "habit"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-10"
+        },
+        {
+            "id": "alexshyxie/nexttodo-birthday",
+            "name": {
+                "zh": "生日纪念日",
+                "en": "Birthdays"
+            },
+            "description": {
+                "zh": "给事项标出周年：用「设为生日/纪念日」菜单填年份，事项行上显示「66 岁 / 16 周年」小标签，支持农历和公历的按年重复事项。",
+                "en": "Mark tasks with their years: pick “Mark as anniversary” and enter a year, and the task row shows a badge like “66 y/o”; for yearly repeats, lunar or solar."
+            },
+            "author": {
+                "name": "新奥尔良烤乳猪"
+            },
+            "categories": [
+                "tool"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-13"
+        },
+        {
+            "id": "meng-yu-li/nexttodo-countdown",
+            "name": {
+                "zh": "倒计时",
+                "en": "Countdown"
+            },
+            "description": {
+                "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
+                "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
+            },
+            "author": {
+                "name": "Meng-Yu-Li"
+            },
+            "categories": [
+                "reminder",
+                "view"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "meng-yu-li/nexttodo-tick",
+            "name": {
+                "zh": "记一记",
+                "en": "Tick"
+            },
+            "description": {
+                "zh": "记录洗头、充电、浇花等常做的事，点一下记下今天，就能看到距上次多久",
+                "en": "Log the things you do now and then, see how long since the last time, and check the calendar for the days you did"
+            },
+            "author": {
+                "name": "Meng-Yu-Li"
+            },
+            "categories": [
+                "view"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "meng-yu-li/nexttodo-shift-calendar",
+            "name": {
+                "zh": "排班日历",
+                "en": "Shift calendar"
+            },
+            "description": {
+                "zh": "自定义班次、颜色与周期轮班的排班月历：一键排一年，统计上班休息并提醒次日班次",
+                "en": "A shift calendar with custom shifts, colours, cycle rota, work/rest stats and a day-before reminder"
+            },
+            "author": {
+                "name": "Meng-Yu-Li",
+                "url": "https://github.com/Meng-Yu-Li"
+            },
+            "categories": [
+                "view",
+                "reminder",
+                "tool"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "supershinningfinger/leave-planner",
+            "name": {
+                "zh": "调休编排",
+                "en": "Leave Planner"
+            },
+            "description": {
+                "zh": "用日历安排加班、调休、请假、迟到与旷工，并自动生成调休待办",
+                "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
+            },
+            "author": {
+                "name": "Myisking"
+            },
+            "categories": [
+                "tool",
+                "stats"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-16"
+        },
+        {
+            "id": "cxynszs1920/nexttodo-progress-bar",
+            "name": {
+                "zh": "进度条",
+                "en": "Progress"
+            },
+            "description": {
+                "zh": "从已有事项计算今日、全部、各文件夹的完成进度与趋势",
+                "en": "Today, overall and per-folder completion progress and trends from your tasks"
+            },
+            "author": {
+                "name": "cxynszs1920",
+                "url": "https://github.com/cxynszs1920"
+            },
+            "categories": [
+                "stats"
+            ],
+            "screens": [
+                "phone",
+                "computer"
+            ],
+            "added": "2026-12-17"
+        }
+    ]
 }
