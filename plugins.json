@@ -31,7 +31,7 @@
       },
       "description": {
         "zh": "选模板自动排工期、依赖和关键路径，支持正排倒排；也能用一句话让 AI 生成计划",
-        "en": "Auto-schedule durations, dependencies and the critical path, forwards or from a deadline; generate a plan from one sentence with AI"
+        "en": "Auto-schedule durations, dependencies and the critical path, forwards or from a deadline; AI can plan from one sentence"
       },
       "author": {
         "name": "suibing06",
