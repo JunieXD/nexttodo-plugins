@@ -123,9 +123,24 @@ export function versionProblem(release, m) {
   return { text: `标签 ${release.tag} 和 plugin.json 的 version ${m.version} 不一致`, fix: "标签写成 v 加 plugin.json 的 version，重新发 Release" };
 }
 
-/** The files of a package that passed the check, by name. */
-export const unpack = (zip) => unzipSync(zip);
+/** The files of a package that passed the check, by name, read as NextTodo reads them (crates/plugin-check
+ * `unpack`): names in UTF-8 also where the zip doesn't say so, as the Mac's `zip` writes them; no folders nor the
+ * Mac's `__MACOSX`; zipped with the one folder they are in, in that folder as their root. */
+export function unpack(zip) {
+  const files = unzipSync(zip, { filenameDecoder: strFromU8, filter: (f) => !/[/\\]$/.test(f.name) && !f.name.startsWith("__MACOSX/") });
+  const folder = (name) => (name.includes("/") ? name.slice(0, name.indexOf("/")) : null);
+  const names = Object.keys(files);
+  const only = folder(names[0]);
+  if (only === null || !names.every((name) => folder(name) === only)) return files;
+  return Object.fromEntries(Object.entries(files).map(([name, data]) => [name.slice(only.length + 1), data]));
+}
 export const manifestOf = (files) => JSON.parse(strFromU8(files["plugin.json"]));
+/** The HTML files plugin `m` runs: its pages, views, panels, menu items, dialogs, settings and background, as in
+ * NextTodo's plugin check. The rest of a package (README, icons, images, sounds) is shown or played, never run. */
+export function pagesOf(m) {
+  const listed = [m.pages, m.views, m.panels, m.menus, m.dialogs].flatMap((list) => list ?? []).map((p) => p.file);
+  return [...new Set([...listed, m.settings, m.background].filter(Boolean))];
+}
 
 /** Fixes for what the maintainer has to look at, by kind; `null`: nothing for the author to do. */
 const FIX = {
@@ -138,6 +153,7 @@ const FIX = {
   name: "换个名字：改 plugin.json 发新的 Release，再改这一项",
   control: "去掉中文名里的控制字符，发新的 Release，再改这一项",
   account: null,
+  unread: null,
   nothing: "这个 PR 没有加进或改动哪个插件，用不着合并",
   title: "分成几个 PR 提",
 };
@@ -218,8 +234,15 @@ export async function review({ before, after, blocked, changed, author }) {
     if (p.id.split("/")[0] !== author.toLowerCase()) reason("owner", `${p.id}: 仓库所有者不是提 PR 的 ${author}`);
     if (blockedIds.includes(p.id)) reason("blocked", `${p.id}: 在停用名单上`);
     if (m.network?.length || m.permissions?.includes("network")) reason("network", `${p.id}: 要联网`);
-    const risky = Object.values(files).map((data) => Buffer.from(data).toString("latin1")).join("\n").match(RISKY);
-    if (risky) reason("risky", `${p.id}: 包里有 ${risky[0]}`);
+    for (const file of pagesOf(m)) {
+      // Named in the zip in a way unpack doesn't read as NextTodo does (an extra field, say).
+      if (!files[file]) {
+        reason("unread", `${p.id}: 读不到页面 ${file}`);
+        continue;
+      }
+      const risky = strFromU8(files[file]).match(RISKY);
+      if (risky) reason("risky", `${p.id}: ${file} 里有 ${risky[0]}`);
+    }
     const taken = plugins.filter((o) => o.id !== p.id).flatMap(names);
     if (names(p).some((n) => taken.includes(n))) reason("name", `${p.id}: 名字和列表里别的插件相同`);
   }
