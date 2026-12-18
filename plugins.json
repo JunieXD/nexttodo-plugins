@@ -134,6 +134,29 @@
         "computer"
       ],
       "added": "2026-12-13"
+    },
+    {
+      "id": "kasim77/nexttodo-weather-plugin",
+      "name": {
+        "zh": "天气",
+        "en": "Weather"
+      },
+      "description": {
+        "zh": "无需密钥的当前天气与一周预报，可同步到日历。",
+        "en": "Current weather and 7-day forecast, no API key needed."
+      },
+      "author": {
+        "name": "zzf_allen"
+      },
+      "categories": [
+        "view",
+        "integration"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-18"
     }
   ]
 }
