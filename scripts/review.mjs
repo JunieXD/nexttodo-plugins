@@ -9,7 +9,8 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { strFromU8, unzipSync } from "fflate";
 
-const CATEGORIES = ["view", "focus", "habit", "stats", "reminder", "integration", "theme", "tool"];
+/** The categories of the plugin API the list checks against, as NextTodo knows them. */
+const CATEGORIES = createRequire(import.meta.url)("@nexttodo/plugin/plugin.schema.json").$defs.Category.enum;
 const SCREENS = ["phone", "computer"];
 const MOST_CHANGES = 5;
 const MOST_ZIP_BYTES = 20 * 1024 * 1024;
