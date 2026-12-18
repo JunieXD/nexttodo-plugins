@@ -1,6 +1,18 @@
 {
   "plugins": [
     {
+      "id": "cxynszs1920/nexttodo-snake",
+      "name": { "zh": "贪吃蛇", "en": "Snake" },
+      "description": {
+        "zh": "用上下左右按钮玩贪吃蛇，记录最高分",
+        "en": "Play Snake with direction buttons and keep your best score"
+      },
+      "author": { "name": "cxynszs1920", "url": "https://github.com/cxynszs1920" },
+      "categories": ["tool"],
+      "screens": ["phone", "computer"],
+      "added": "2026-12-18"
+    },
+    {
       "id": "suibing06/nexttodo-gantt",
       "name": { "zh": "甘特图", "en": "Gantt Chart" },
       "description": {
