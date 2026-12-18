@@ -1,6 +1,18 @@
 {
   "plugins": [
     {
+      "id": "cxynszs1920/nexttodo-gomoku",
+      "name": { "zh": "五子棋", "en": "Gomoku" },
+      "description": {
+        "zh": "和电脑或朋友对弈五子棋，支持悔棋、三档难度和战绩统计",
+        "en": "Play Gomoku against the computer or a friend, with undo, three difficulty levels and score tracking"
+      },
+      "author": { "name": "cxynszs1920", "url": "https://github.com/cxynszs1920" },
+      "categories": ["tool", "focus"],
+      "screens": ["phone", "computer"],
+      "added": "2026-12-18"
+    },
+    {
       "id": "suibing06/nexttodo-gantt",
       "name": { "zh": "甘特图", "en": "Gantt Chart" },
       "description": {
