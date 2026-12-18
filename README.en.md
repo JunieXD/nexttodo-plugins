@@ -49,10 +49,13 @@ Plugins NextTodo's users have asked for that nobody has made yet. To make one, o
 |---|---|---|
 | Time tracking | Tap start before doing a task and stop when done, to see how long each took | Start and stop in a details panel, the running one at the top of Next, the background stopping it when the task is completed on this device, a page with the totals |
 | Sticky notes | A folder's tasks laid out as cards, descriptions showing | A folder view, each card showing its description with `<nt-markdown>`, edited in place; pinned ones at the top of Next |
-| Review plan | Reviews spaced out along the forgetting curve | A chain of review tasks linked by dependencies, each due 1, 1, 2, 3, 8 and 15 days after the one before is done (`due_after`); more generally, a chain of tasks saved as a template to add to a folder |
-| Gantt chart | A project laid out in time | A folder view with bars from start to due, dependencies as arrows, dragging to change dates and linking to add dependencies |
 | Checklist progress | How far a description's checklist has got | A badge saying "☑ 2/3", the next step in a details panel with "Done", turning a checklist into tasks |
 | Priorities and quadrants | Tasks sorted by importance and urgency | Priorities as tags, a folder view with the four quadrants |
+| Nested view | Tasks folding into one another like folders (subtasks), and a folder seen as one task | A folder view drawing subfolders as tasks with their progress, opening to show the tasks inside, level by level |
+| Sessions | A long task worked on in several sessions, each with its own reminder and record, all opening the same task | Sessions added in a details panel, each a task with a start, due time and reminder in the plugin's own folder, reported back to the task when done; a pomodoro timer's records go to it too |
+| Week list | A week's tasks in seven boxes, one a day | A page or folder view with seven columns (swiped through on a phone), each the tasks due that day, dragged to another day to reschedule |
+| Home | One page gathering cards from several plugins | A page of cards, each showing what a plugin gives; waits for plugins to be able to share data |
+| Notes | A place made for notes | One task a note in the plugin's own folder (descriptions are Markdown), a page to list, search and edit them, linking to tasks |
 
 ## Stats
 
