@@ -195,7 +195,8 @@ const FIX = {
   owner: "只能加或改自己仓库的插件，替别人加的请作者自己提 PR；是你所在组织的仓库的，不用重新提，等维护者看",
   organization: null,
   blocked: null,
-  network: "维护者会看它连哪些网站、发出去什么：把 network_reason 写清楚",
+  // network_reason comes with network, as the manifest requires: the maintainer reads it.
+  network: null,
   write: "只改自己建的事项的，建在插件自己的文件夹里就用不着 write（见开发文档“插件的文件夹”），去掉它，发新的 Release 再推一次；确实要改用户的事项的，维护者会看",
   share: null,
   risky: "用不着的话换个写法（比如刷新页面改成重新画），发新的 Release 再推一次；确实要用的，维护者会看",
