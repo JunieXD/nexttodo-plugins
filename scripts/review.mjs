@@ -247,9 +247,11 @@ export async function review({ before, after, blocked, changed, author }) {
     if (names(p).some((n) => taken.includes(n))) reason("name", `${p.id}: 名字和列表里别的插件相同`);
   }
   const account = await github(`/users/${author}`);
+  // An author already in the list was let in by a maintainer or by this check, so the account age no longer matters.
+  const listed = before.plugins.some((p) => p.id.split("/")[0] === author.toLowerCase());
   // Only the self-check meets an organization here: it takes the repository's owner for the author.
   if (account.type === "Organization") reason("organization", `${author} 是组织，PR 由成员提，和仓库所有者对不上`);
-  else if ((Date.now() - Date.parse(account.created_at)) / 86_400_000 < 30) reason("account", `${author} 的 GitHub 账号注册不满 30 天`);
+  else if (!listed && (Date.now() - Date.parse(account.created_at)) / 86_400_000 < 30) reason("account", `${author} 的 GitHub 账号注册不满 30 天`);
   const title = changes.map((p) => (was.has(p.id) ? `更新${p.name.zh}的介绍（${p.id}）` : `加入${p.name.zh}（${p.id}）`)).join("和");
   // The title reaches `gh pr merge` through an environment variable, which has a size limit.
   if (title.length > 1000) reason("title", "合并的标题超过 1000 字");
