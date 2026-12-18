@@ -1,4 +1,4 @@
-// The list's rules (README.md#加进列表; NextTodo's docs/design/plugins.md#安装和更新, 自动审查): what is wrong
+// The list's rules (README.md#加进列表; NextTodo's docs/design/plugins/install.md, 自动审查): what is wrong
 // with a change to the plugins' files, and whether it may be merged without a maintainer. Shared by check.mjs,
 // which pull requests run, merge.mjs, which merges them, and cli.mjs, the authors' self-check, so all say the same.
 
@@ -21,7 +21,7 @@ const RISKY = /\beval\s*\(|\bnew\s+Function\b|\bimport\s*\(|<script\b[^>]*\ssrc\
 
 const object = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes(k));
-/** In Chinese and English both, as the rules for plugins want (NextTodo's docs/design/plugins.md#开发规范). */
+/** In Chinese and English both, as the rules for plugins want (NextTodo's docs/design/plugins/develop.md#开发规范). */
 const localized = (v) => only(v, ["zh", "en"]) && typeof v.zh === "string" && v.zh.trim() !== "" && typeof v.en === "string" && v.en.trim() !== "";
 const set = (v, of, most) => Array.isArray(v) && v.length > 0 && v.length <= most && new Set(v).size === v.length && v.every((x) => of.includes(x));
 const OWNER_REPO = "[a-z0-9-]+/[a-z0-9._-]+";

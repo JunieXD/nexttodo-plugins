@@ -1,7 +1,7 @@
 // Checks a pull request to the list by review.mjs, on the commit merging it into the list; it only reads that
 // commit's files, as data. Without `--out` (the Check workflow, the author's quick feedback) it prints the
 // report and fails on problems. With `--out <dir>` (the Review workflow; NextTodo's
-// docs/design/plugins.md#安装和更新, 自动审查) it writes there the verdict and the reply to post.
+// docs/design/plugins/install.md, 自动审查) it writes there the verdict and the reply to post.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

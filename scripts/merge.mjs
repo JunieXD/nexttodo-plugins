@@ -1,4 +1,4 @@
-// Merges a pull request into the list (NextTodo's docs/design/plugins.md#安装和更新, 自动审查), for the Review
+// Merges a pull request into the list (NextTodo's docs/design/plugins/install.md, 自动审查), for the Review
 // workflow and the maintainer alike: `node scripts/merge.mjs <commit> --author <login> [--maintainer]` merges
 // pull request commit `commit` by `author` into origin/main as it is now, reviews that by the rules (with
 // `--maintainer`, a maintainer who looked at what they leave to one merges it), adds the plugins.json made from

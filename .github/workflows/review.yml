@@ -1,5 +1,5 @@
 # Reviews each pull request to the list after its Check, replies with the result and merges it when it may be
-# merged without a maintainer (NextTodo's docs/design/plugins.md#安装和更新, 自动审查). `workflow_run` runs
+# merged without a maintainer (NextTodo's docs/design/plugins/install.md, 自动审查). `workflow_run` runs
 # this file and the scripts as they are on main, so the pull request can't change them; its files are only read
 # as data. `pull_request_target` would do too, but GitHub blocks it on public repositories by default and it
 # skips the approval new GitHub accounts need. The first job only reads; the second, which can write, only
