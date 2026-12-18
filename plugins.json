@@ -52,8 +52,8 @@
         "en": "Plan Templates"
       },
       "description": {
-        "zh": "选个模板，自动排好工期、依赖和关键路径；也能从截止日倒排",
-        "en": "Pick a template and have durations, dependencies and the critical path laid out — forwards or from a deadline"
+        "zh": "选模板自动排工期、依赖和关键路径，支持正排倒排；也能用一句话让 AI 生成计划",
+        "en": "Auto-schedule durations, dependencies and the critical path, forwards or from a deadline; AI can plan from one sentence"
       },
       "author": {
         "name": "suibing06",
