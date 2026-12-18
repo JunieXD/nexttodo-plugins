@@ -2,7 +2,7 @@
 
 [简体中文](README.md)
 
-The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in Settings → Plugins → Add plugin come from `plugins.json` here.
+The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in Settings → Plugins → Add plugin come from `plugins.json` here. It is made from each plugin's own file in `plugins/` when a pull request is merged; don't edit it.
 
 **Community plugins are not reviewed. Only install plugins from authors you trust.** A plugin added to the list is checked for its format and the rules for plugins, not for what it does.
 
@@ -11,12 +11,11 @@ The community plugins [NextTodo](https://github.com/JunieXD/NextTodo) lists in S
 Getting listed is automatic: once you open a pull request, a program checks it and replies on it within minutes. If it fails, the reply says why and how to fix it, and pushing the fix checks it again; if it meets the conditions below, it is merged automatically.
 
 1. Keep the plugin in a public GitHub repository of its own, its latest Release with a `plugin.zip` asset; the [plugin template](https://github.com/JunieXD/nexttodo-plugin-template) makes one for each tag.
-2. Check first: `npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check your-name/repository` (needs Node 22.12 or later and Git; npm 12 and later fetch from GitHub only with `--allow-git=root`). It reads the `plugin.json` of the latest Release, prints the entry to add to the list, checks it by the same rules as pull requests, and says whether it would be merged automatically, and if not, why and how to fix it.
-3. Open a pull request changing only `plugins.json`, with the entry it printed at the top of `plugins`. Written by hand, it looks like this:
+2. Check first: `npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check your-name/repository` (needs Node 22.12 or later and Git; npm 12 and later fetch from GitHub only with `--allow-git=root`). It reads the `plugin.json` of the latest Release, prints the file to add, checks it by the same rules as pull requests, and says whether it would be merged automatically, and if not, why and how to fix it.
+3. Open a pull request adding only one file, `plugins/<owner>/<repository>.json` (all in lowercase), with what the check printed; to change the description later, change just that file. Written by hand, it looks like this:
 
    ```json
    {
-     "id": "your-name/repository",
      "name": { "zh": "番茄钟", "en": "Pomodoro" },
      "description": { "zh": "……", "en": "……" },
      "author": { "name": "Your Name", "url": "https://example.com" },
@@ -26,21 +25,21 @@ Getting listed is automatic: once you open a pull request, a program checks it a
    }
    ```
 
-   - `id` is the repository's `owner/name`, all in lowercase.
+   - The file's path is the plugin's ID: after `plugins/` comes the repository's `owner/name`.
    - `name`, `description`, `author`, `categories` and `screens` are as in the `plugin.json` of the latest Release; `url` may be left out.
    - `added` is the day it joins the list; the newest come first.
 4. Wait for the reply. Once the pull request's check has run, a bot replies on it:
    - **Not passed**: what is wrong and how to fix it, item by item. Push a commit with the fix to the pull request and it is checked again; publish a new Release first if the plugin itself needs changing.
    - **Passed and merged**: it shows up in NextTodo's "Add plugin" within an hour.
    - **Passed, a maintainer will take a look**: why; fix what has a fix if you like, the rest waits for a maintainer, with nothing else for you to do.
-   - **Conflicts with main**: main got new commits after the check that conflict with yours. Bring your branch up to date with main and push again.
+   - **Conflicts with main**: only when another pull request changed the same plugin's file. Bring your branch up to date with main and push again.
    - **The check didn't finish**: most likely a passing problem at GitHub; a maintainer will look, with nothing for you to do.
 
-It is merged automatically when all of these hold: the plugin doesn't use the network; a text search of the plugin's pages (the HTML files `plugin.json` lists for pages, views, panels, menus, dialogs, settings and the background) finds nothing like `eval`, `new Function`, `import(`, `<script>` with `src`, `window.top`/`parent`/`opener`, `window.location` or `location.href`; its name differs from every other plugin in the list; it only adds or changes the entry for your own repository, and the plugin isn't on the blocklist (even for an old version only); and your GitHub account is at least 30 days old, unless the list already has a plugin of yours.
+It is merged automatically when all of these hold: the plugin doesn't use the network, nor ask for `write` (changing tasks and folders) or `share` (managing sharing): one that only changes tasks it made itself needs no `write` if it keeps them in its own folder; a text search of the plugin's pages (the HTML files `plugin.json` lists for pages, views, panels, menus, dialogs, settings and the background) finds nothing like `eval`, `new Function`, `import(`, `<script>` with `src`, `window.top`/`parent`/`opener`, `window.location` or `location.href`; its name differs from every other plugin in the list and from NextTodo's built-in ones; it only adds or changes the file for your own repository, and the plugin isn't on the blocklist (even for an old version only); and your GitHub account is at least 30 days old, unless the list already has a plugin of yours.
 
 Also: a draft gets the check too, but the reply and the merge only once it's marked ready for review; a pull request that already conflicts with main when opened or pushed isn't checked by GitHub and gets no reply, so bring your branch up to date with main first; for accounts new to GitHub, the first pull request waits for a maintainer to let it run; a pull request adds or changes at most 5 entries; when one person has more than 3 pull requests open, the later ones wait for a maintainer.
 
-New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing the entry. Plugins using `nt.experimental` aren't taken.
+New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing its file. Plugins using `nt.experimental` aren't taken.
 
 ## Plugins people want
 

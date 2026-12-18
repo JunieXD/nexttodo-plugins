@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "倒数纪念日",
+    "en": "Countdown & Anniversary"
+  },
+  "description": {
+    "zh": "记录重要的日子",
+    "en": "Track important dates"
+  },
+  "author": {
+    "name": "Oahgnoh"
+  },
+  "categories": [
+    "view",
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-16"
+}

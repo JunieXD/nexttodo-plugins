@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "进度条",
+    "en": "Progress"
+  },
+  "description": {
+    "zh": "从已有事项计算今日、全部、各文件夹的完成进度与趋势",
+    "en": "Today, overall and per-folder completion progress and trends from your tasks"
+  },
+  "author": {
+    "name": "cxynszs1920",
+    "url": "https://github.com/cxynszs1920"
+  },
+  "categories": [
+    "stats"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-17"
+}

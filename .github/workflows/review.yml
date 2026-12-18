@@ -3,7 +3,7 @@
 # this file and the scripts as they are on main, so the pull request can't change them; its files are only read
 # as data. `pull_request_target` would do too, but GitHub blocks it on public repositories by default and it
 # skips the approval new GitHub accounts need. The first job only reads; the second, which can write, only
-# comments and merges.
+# comments and merges, by the list's scripts/merge.mjs from main.
 name: Review
 
 on:
@@ -30,7 +30,7 @@ jobs:
     outputs:
       pr: ${{ steps.find.outputs.pr }}
       verdict: ${{ steps.find.outputs.verdict || steps.check.outputs.verdict }}
-      title: ${{ steps.check.outputs.title }}
+      author: ${{ steps.find.outputs.author }}
       body: ${{ steps.check.outputs.body }}
     env:
       GH_TOKEN: ${{ github.token }}
@@ -78,11 +78,9 @@ jobs:
           AUTHOR: ${{ steps.find.outputs.author }}
         run: |
           node scripts/check.mjs FETCH_HEAD --author "$AUTHOR" --out "$RUNNER_TEMP/review"
-          # The title and the reply quote the pull request, so they go as base64: a line break in them can't
-          # add outputs.
+          # The reply quotes the pull request, so it goes as base64: a line break in it can't add outputs.
           {
             echo "verdict=$(cat "$RUNNER_TEMP/review/verdict")"
-            echo "title=$(base64 -w0 "$RUNNER_TEMP/review/title")"
             echo "body=$(base64 -w0 "$RUNNER_TEMP/review/body.md")"
           } >> "$GITHUB_OUTPUT"
 
@@ -98,12 +96,35 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ needs.check.outputs.pr }}
       VERDICT: ${{ needs.check.outputs.verdict }}
-      TITLE: ${{ needs.check.outputs.title }}
+      AUTHOR: ${{ needs.check.outputs.author }}
+      # For merge.mjs, which reads the plugins' Releases again.
+      GITHUB_TOKEN: ${{ github.token }}
       BODY: ${{ needs.check.outputs.body }}
       HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
       MAINTAINER: JunieXD
+      GIT_AUTHOR_NAME: github-actions[bot]
+      GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+      GIT_COMMITTER_NAME: github-actions[bot]
+      GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
     steps:
-      - run: |
+      # main and its history, to merge into and push; the scripts that merge come from it, never from the pull request.
+      - if: needs.check.outputs.verdict == 'merge'
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - if: needs.check.outputs.verdict == 'merge'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - if: needs.check.outputs.verdict == 'merge'
+        id: ready
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      # Also when getting ready to merge failed: the pull request still gets a reply.
+      - if: ${{ !cancelled() }}
+        env:
+          READY: ${{ steps.ready.outcome }}
+        run: |
           # The pull request as it is now (on the last page, fetched last), and all its comments.
           gh api graphql --paginate --slurp -F pr="$PR" -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" -f query='
             query($owner: String!, $name: String!, $pr: Int!, $endCursor: String) {
@@ -136,20 +157,33 @@ jobs:
           call=0
           failed=0
           conflict=$(printf '%s\n\n%s' '**和 main 冲突**（conflicts with main）' \
-            '请把分支更新到最新的 main（解决 plugins.json 里的冲突）再推一次，会重新检查。')
+            '请把分支更新到最新的 main 再推一次，会重新检查。')
           case "$VERDICT" in
             merge)
-              if gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --squash --subject "$(base64 -d <<< "$TITLE")" --body "" --match-head-commit "$HEAD_SHA"; then
+              # Merged into main as it is now, and checked again there: main moves on when another pull request is
+              # merged meanwhile, so a push it turns away is tried again on the newer main.
+              status=1
+              if [ "$READY" = success ] && git fetch -q --no-tags origin "refs/pull/$PR/head"; then
+                [ "$(git rev-parse FETCH_HEAD)" = "$HEAD_SHA" ] || { echo "检查后又推了新提交"; exit 0; }
+                for _ in 1 2 3; do
+                  git fetch -q --no-tags origin +refs/heads/main:refs/remotes/origin/main || { status=1; break; }
+                  status=0
+                  commit=$(node scripts/merge.mjs "$HEAD_SHA" --author "$AUTHOR") || status=$?
+                  [ "$status" = 0 ] || break
+                  # Checking again took a while: one that moved on meanwhile isn't merged, the newer check replies.
+                  now=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json headRefOid,state,isDraft \
+                    --jq '"\(.headRefOid) \(.state) \(.isDraft)"') || { status=1; break; }
+                  read -r now_head now_state now_draft <<< "$now"
+                  moved "$now_head" "$now_state" "$now_draft" && exit 0
+                  git push -q origin "$commit:refs/heads/main" && break
+                  status=1
+                done
+              fi
+              if [ "$status" = 0 ]; then
                 body=$(base64 -d <<< "$BODY")
               else
-                # Merging fails too when the pull request moved on in the meantime: then the newer check replies.
-                # Assigned first: inside `read <<<` a failing query wouldn't stop the job.
-                now=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json headRefOid,state,isDraft,mergeable \
-                  --jq '"\(.headRefOid) \(.state) \(.isDraft) \(.mergeable)"')
-                read -r now_head now_state now_draft mergeable <<< "$now"
-                moved "$now_head" "$now_state" "$now_draft" && exit 0
                 failed=1
-                if [ "$mergeable" = CONFLICTING ]; then
+                if [ "$status" = 3 ]; then
                   body=$conflict
                 else
                   body=$(printf '%s\n\n%s' '**检查通过，但自动合并没成功**（passed, but merging failed）' '维护者会看，你不用做什么。')

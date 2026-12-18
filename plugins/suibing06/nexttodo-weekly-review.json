@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "复盘周报",
+    "en": "Weekly Review"
+  },
+  "description": {
+    "zh": "把一周任务记录整理成可复制的 Markdown 周报，可选 AI 复盘。",
+    "en": "Turn a week of task history into a copy-ready Markdown review, with optional AI insights grounded in your own data."
+  },
+  "author": {
+    "name": "suibing06",
+    "url": "https://github.com/suibing06"
+  },
+  "categories": [
+    "stats",
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-18"
+}

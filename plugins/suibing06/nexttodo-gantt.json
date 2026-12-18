@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "甘特图",
+    "en": "Gantt Chart"
+  },
+  "description": {
+    "zh": "在文件夹里按时间摊开事项：拖动横条改期，连线改依赖，一张图看完整项目。",
+    "en": "See a folder on a timeline: drag bars to reschedule, draw links to set dependencies."
+  },
+  "author": {
+    "name": "suibing06",
+    "url": "https://github.com/suibing06"
+  },
+  "categories": [
+    "view",
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-18"
+}

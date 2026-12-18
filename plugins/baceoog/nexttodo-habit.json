@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "习惯追踪",
+    "en": "Habit Tracker"
+  },
+  "description": {
+    "zh": "支持灵活计划、自由打卡、习惯强度、年度热力图及 Loop 数据导入。",
+    "en": "Track habits with flexible schedules, optional check-ins, habit scores, yearly heatmaps and Loop import."
+  },
+  "author": {
+    "name": "baceoog",
+    "url": "https://github.com/baceoog"
+  },
+  "categories": [
+    "habit",
+    "stats"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-16"
+}

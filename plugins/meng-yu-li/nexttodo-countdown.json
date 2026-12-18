@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "倒计时",
+    "en": "Countdown"
+  },
+  "description": {
+    "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
+    "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
+  },
+  "author": {
+    "name": "Meng-Yu-Li"
+  },
+  "categories": [
+    "reminder",
+    "view"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-16"
+}

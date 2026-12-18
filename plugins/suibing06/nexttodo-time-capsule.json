@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "时间胶囊",
+    "en": "Time Capsule"
+  },
+  "description": {
+    "zh": "写一封给未来的信，到了那天才拆开。",
+    "en": "Write a letter to your future self — open it only when the day comes."
+  },
+  "author": {
+    "name": "suibing06",
+    "url": "https://github.com/suibing06"
+  },
+  "categories": [
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-18"
+}

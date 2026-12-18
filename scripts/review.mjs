@@ -1,9 +1,9 @@
 // The list's rules (README.md#加进列表; NextTodo's docs/design/plugins.md#安装和更新, 自动审查): what is wrong
-// with a change to plugins.json, and whether it may be merged without a maintainer. Shared by check.mjs, which
-// pull requests run, and cli.mjs, the authors' self-check, so both say the same.
+// with a change to the plugins' files, and whether it may be merged without a maintainer. Shared by check.mjs,
+// which pull requests run, merge.mjs, which merges them, and cli.mjs, the authors' self-check, so all say the same.
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -23,7 +23,13 @@ const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes
 /** In Chinese and English both, as the rules for plugins want (NextTodo's docs/design/plugins.md#开发规范). */
 const localized = (v) => only(v, ["zh", "en"]) && typeof v.zh === "string" && v.zh.trim() !== "" && typeof v.en === "string" && v.en.trim() !== "";
 const set = (v, of, most) => Array.isArray(v) && v.length > 0 && v.length <= most && new Set(v).size === v.length && v.every((x) => of.includes(x));
-const ID = /^[a-z0-9-]+\/[a-z0-9._-]+$/;
+const OWNER_REPO = "[a-z0-9-]+/[a-z0-9._-]+";
+const ID = new RegExp(`^${OWNER_REPO}$`);
+/** A plugin's file in the list, `plugins/<owner>/<repo>.json`: its path is its `id`. */
+const ENTRY = new RegExp(`^plugins/(${OWNER_REPO})\\.json$`);
+export const pathOf = (id) => `plugins/${id}.json`;
+/** NextTodo's built-in plugins' names in either language (docs/design/plugins.md#内置插件), as `names` gives them. */
+const BUILT_IN = ["日历", "Calendar", "农历", "Lunar calendar", "节假日", "Holidays", "倒数日", "Countdown", "AI 整理", "AI", "每日汇总", "Daily digest", "附件", "Attachments", "回顾", "Recap", "写入系统日历", "Add to system calendar", "隐私锁", "Privacy lock", "日历订阅", "Calendar subscription", "邮件和推送", "Email and push"].map((n) => n.toLowerCase());
 
 /** Whether `v` is a day that exists, `YYYY-MM-DD`: `Date` takes 2026-02-30 as March 2nd. */
 function day(v) {
@@ -31,13 +37,11 @@ function day(v) {
   return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v);
 }
 
-/** What is wrong with list entry `p`, as NextTodo reads them. */
-function entryProblems(p) {
-  const at = object(p) && typeof p.id === "string" ? p.id : JSON.stringify(p);
-  if (!only(p, ["id", "name", "description", "author", "categories", "screens", "added"])) return [`${at}: 只能有 id、name、description、author、categories、screens、added`];
+/** What is wrong with the entry `p` of plugin `at`, as NextTodo reads them. */
+function entryProblems(at, p) {
+  if (!only(p, ["name", "description", "author", "categories", "screens", "added"])) return [`${pathOf(at)}: 只能有 name、description、author、categories、screens、added`];
   const url = p.author?.url;
   return [
-    !ID.test(p.id) && `${at}: id 是 GitHub 仓库“所有者/仓库名”，全部小写`,
     !localized(p.name) && `${at}: name 要有中文和英文（zh、en）`,
     !localized(p.description) && `${at}: description 要有中文和英文（zh、en）`,
     (!only(p.author, ["name", "url"]) || typeof p.author.name !== "string" || (url !== undefined && !/^https:\/\/\S+$/.test(url))) &&
@@ -46,6 +50,49 @@ function entryProblems(p) {
     !set(p.screens, SCREENS, 2) && `${at}: screens 是 phone、computer 中的一个或两个`,
     !day(p.added) && `${at}: added 是加入的日期，如 2026-12-10`,
   ].filter(Boolean);
+}
+
+/** The list's entries in `files`, the plugins' files by path (`null`: not a regular file), each with its `id`; and
+ * what is wrong with them. */
+export function entriesOf(files) {
+  const entries = [];
+  const problems = [];
+  for (const [path, text] of Object.entries(files)) {
+    const id = path.match(ENTRY)?.[1];
+    if (!id) {
+      problems.push(`${path}: 插件的文件是 plugins/<所有者>/<仓库名>.json，全部小写`);
+      continue;
+    }
+    if (text === null) {
+      problems.push(`${path}: 要是普通文件，不能是符号链接或子模块`);
+      continue;
+    }
+    let entry;
+    try {
+      entry = JSON.parse(text);
+    } catch {
+      problems.push(`${path}: 不是有效的 JSON`);
+      continue;
+    }
+    const wrong = entryProblems(id, entry);
+    problems.push(...wrong);
+    if (!wrong.length) entries.push({ id, ...entry });
+  }
+  return { entries, problems };
+}
+
+/** The plugins' files in this copy of the list by path, as `entriesOf` takes them. */
+export function filesOnDisk() {
+  const dir = new URL("../plugins/", import.meta.url);
+  const paths = readdirSync(dir, { recursive: true }).map((f) => f.replaceAll("\\", "/")).filter((f) => f.endsWith(".json"));
+  return Object.fromEntries(paths.map((f) => [`plugins/${f}`, readFileSync(new URL(f, dir), "utf8")]));
+}
+
+export const entryText = (entry) => `${JSON.stringify(entry, null, 2)}\n`;
+/** plugins.json, as NextTodo reads the list: `entries`, the latest added first. */
+export function listText(entries) {
+  const plugins = entries.toSorted((a, b) => b.added.localeCompare(a.added) || a.id.localeCompare(b.id));
+  return `${JSON.stringify({ plugins }, null, 2)}\n`;
 }
 
 /** What is wrong with blocklist entry `b`. */
@@ -149,9 +196,11 @@ const FIX = {
   organization: null,
   blocked: null,
   network: "维护者会看它连哪些网站、发出去什么：把 network_reason 写清楚",
+  write: "只改自己建的事项的，建在插件自己的文件夹里就用不着 write（见开发文档“插件的文件夹”），去掉它，发新的 Release 再推一次；确实要改用户的事项的，维护者会看",
+  share: null,
   risky: "用不着的话换个写法（比如刷新页面改成重新画），发新的 Release 再推一次；确实要用的，维护者会看",
-  name: "换个名字：改 plugin.json 发新的 Release，再改这一项",
-  control: "去掉中文名里的控制字符，发新的 Release，再改这一项",
+  name: "换个名字：改 plugin.json 发新的 Release，再改插件的文件",
+  control: "去掉中文名里的控制字符，发新的 Release，再改插件的文件",
   account: null,
   unread: null,
   nothing: "这个 PR 没有加进或改动哪个插件，用不着合并",
@@ -159,9 +208,10 @@ const FIX = {
 };
 
 /**
- * Reviews the change of the list from `before` to `after` (plugins.json as read), with `blocked` (blocked.json
- * as read) and `changed`, the files the pull request changes, by GitHub user `author`.
- * `verdict`: `fail` (`problems` to fix), `maintainer` (`reasons` a maintainer has to look), or `merge` (`title`).
+ * Reviews the change of the list from `before` to `after` (the plugins' files by path, as `entriesOf` takes them),
+ * with `blocked` (blocked.json as read) and `changed`, the files the pull request changes, by GitHub user `author`.
+ * `verdict`: `fail` (`problems` to fix), `maintainer` (`reasons` a maintainer has to look), or `merge`; `title` is
+ * the merge commit's for the last two.
  * `lines` is the report, the same for the pull request and the self-check.
  */
 export async function review({ before, after, blocked, changed, author }) {
@@ -169,23 +219,17 @@ export async function review({ before, after, blocked, changed, author }) {
   const lines = [];
   const problem = (text, fix) => problems.push({ text, fix });
 
-  const others = changed.filter((f) => f !== "plugins.json");
-  if (others.length) problem(`这个 PR 只应改 plugins.json，还改了：${others.join("、")}`, "把别的文件的改动去掉");
-  if (!object(after) || !Array.isArray(after.plugins)) problem('plugins.json 要是有效的 JSON，写成 {"plugins": [...]}');
-  const plugins = Array.isArray(after?.plugins) ? after.plugins : [];
-  /** The entries written right, whose plugins can be looked at. */
-  const right = plugins.filter((p) => {
-    const wrong = entryProblems(p);
-    for (const text of wrong) problem(text);
-    return !wrong.length;
-  });
-  const ids = plugins.map((p) => p?.id);
-  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problem(`${id}: 列了两次`, "只留一项");
+  if (changed.includes("plugins.json")) problem("plugins.json 是合并时生成的，不用改", `只加或改 plugins/<所有者>/<仓库名>.json，自查给出它的内容：${SELF_CHECK}`);
+  const others = changed.filter((f) => f !== "plugins.json" && !f.startsWith("plugins/"));
+  if (others.length) problem(`这个 PR 只应改 plugins/ 里插件的文件，还改了：${others.join("、")}`, "把别的文件的改动去掉");
+  const { entries: plugins, problems: wrong } = entriesOf(after);
+  for (const text of wrong) problem(text);
+  const ids = plugins.map((p) => p.id);
   if (!object(blocked) || !Array.isArray(blocked.blocked)) problem('blocked.json 要是有效的 JSON，写成 {"blocked": [...]}');
   for (const b of Array.isArray(blocked?.blocked) ? blocked.blocked : []) for (const text of blockedProblems(b)) problem(text);
 
-  const was = new Map(before.plugins.map((p) => [p.id, JSON.stringify(p)]));
-  const changes = right.filter((p) => was.get(p.id) !== JSON.stringify(p));
+  const was = new Map(entriesOf(before).entries.map((p) => [p.id, JSON.stringify(p)]));
+  const changes = plugins.filter((p) => was.get(p.id) !== JSON.stringify(p));
   if (changes.length > MOST_CHANGES) problem(`一个 PR 最多加或改 ${MOST_CHANGES} 项，这个有 ${changes.length} 项`, "分成几个 PR 提");
 
   /** The added or changed entries whose latest Release passed, with its files. */
@@ -204,7 +248,7 @@ export async function review({ before, after, blocked, changed, author }) {
     }
     const files = unpack(release.zip);
     const m = manifestOf(files);
-    const mismatch = (field) => problem(`${p.id}: ${field} 和 ${release.tag} 的 plugin.json 不一致`, `这一项照自查命令给出的写（${SELF_CHECK}），或者改 plugin.json 后发新的 Release`);
+    const mismatch = (field) => problem(`${p.id}: ${field} 和 ${release.tag} 的 plugin.json 不一致`, `插件的文件照自查命令给出的写（${SELF_CHECK}），或者改 plugin.json 后发新的 Release`);
     const version = versionProblem(release, m);
     if (version) problem(`${p.id}: ${version.text}`, version.fix);
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -226,14 +270,19 @@ export async function review({ before, after, blocked, changed, author }) {
   if (!changes.length) reason("nothing", "没有加进或改动哪一项");
   const removed = [...was.keys()].filter((id) => !ids.includes(id));
   if (removed.length) reason("removed", `删掉了 ${removed.join("、")}`);
+  // By path, not by the entries that changed: a file of someone else's swapped for an equal one still counts.
+  for (const path of changed.filter((f) => f.startsWith("plugins/") && f.split("/")[1] !== author.toLowerCase())) {
+    reason("owner", `${path}: 不是提 PR 的 ${author} 的仓库`);
+  }
   const blockedIds = blocked.blocked.map((b) => b.id);
   const names = (p) => [p.name.zh, p.name.en].map((n) => n.trim().toLowerCase());
   for (const { p, m, files } of checked) {
     // The Chinese name goes into the merge commit's title, which can't carry control characters.
     if (/\p{Cc}/u.test(p.name.zh)) reason("control", `${p.id}: 中文名里有控制字符`);
-    if (p.id.split("/")[0] !== author.toLowerCase()) reason("owner", `${p.id}: 仓库所有者不是提 PR 的 ${author}`);
     if (blockedIds.includes(p.id)) reason("blocked", `${p.id}: 在停用名单上`);
     if (m.network?.length || m.permissions?.includes("network")) reason("network", `${p.id}: 要联网`);
+    if (m.permissions?.includes("write")) reason("write", `${p.id}: 要改事项和文件夹（write）`);
+    if (m.permissions?.includes("share")) reason("share", `${p.id}: 要管理共享（share），能把文件夹共享给别人`);
     for (const file of pagesOf(m)) {
       // Named in the zip in a way unpack doesn't read as NextTodo does (an extra field, say).
       if (!files[file]) {
@@ -244,11 +293,12 @@ export async function review({ before, after, blocked, changed, author }) {
       if (risky) reason("risky", `${p.id}: ${file} 里有 ${risky[0]}`);
     }
     const taken = plugins.filter((o) => o.id !== p.id).flatMap(names);
-    if (names(p).some((n) => taken.includes(n))) reason("name", `${p.id}: 名字和列表里别的插件相同`);
+    if (names(p).some((n) => BUILT_IN.includes(n))) reason("name", `${p.id}: 名字和内置插件相同`);
+    else if (names(p).some((n) => taken.includes(n))) reason("name", `${p.id}: 名字和列表里别的插件相同`);
   }
   const account = await github(`/users/${author}`);
   // An author already in the list was let in by a maintainer or by this check, so the account age no longer matters.
-  const listed = before.plugins.some((p) => p.id.split("/")[0] === author.toLowerCase());
+  const listed = [...was.keys()].some((id) => id.split("/")[0] === author.toLowerCase());
   // Only the self-check meets an organization here: it takes the repository's owner for the author.
   if (account.type === "Organization") reason("organization", `${author} 是组织，PR 由成员提，和仓库所有者对不上`);
   else if (!listed && (Date.now() - Date.parse(account.created_at)) / 86_400_000 < 30) reason("account", `${author} 的 GitHub 账号注册不满 30 天`);
@@ -258,7 +308,7 @@ export async function review({ before, after, blocked, changed, author }) {
 
   if (reasons.length) {
     for (const { text, fix } of reasons) lines.push(`· 要维护者看：${text}`, `  ${fix ? `改法：${fix}` : "你不用做什么，维护者会看"}`);
-    return { verdict: "maintainer", lines };
+    return { verdict: "maintainer", lines, title };
   }
   lines.push(`✓ 可以自动合并：${title}`);
   return { verdict: "merge", lines, title };

@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[NextTodo](https://github.com/JunieXD/NextTodo) 在“设置 → 插件 → 添加插件”里列出的社区插件，来自这里的 `plugins.json`。
+[NextTodo](https://github.com/JunieXD/NextTodo) 在“设置 → 插件 → 添加插件”里列出的社区插件，来自这里的 `plugins.json`。它由 `plugins/` 里每个插件各自的文件合成，合并时自动生成，不用改它。
 
 **社区插件，未经审核，请只安装你信任的作者的插件。** 加进列表时只检查格式和开发规范，不检查插件做了什么。
 
@@ -11,12 +11,11 @@
 加进列表全程自动：提 PR 后程序自动检查，几分钟内在 PR 下回复结果；没过的写着原因和改法，改好再推一次会重新检查；满足条件的自动合并。
 
 1. 插件放在自己的公开 GitHub 仓库里，最新的 Release 带着附件 `plugin.zip`，用[插件模板](https://github.com/JunieXD/nexttodo-plugin-template)打标签时会自动发。
-2. 自查：`npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check 你的用户名/仓库名`（要 Node 22.12 以上和 Git；`--allow-git=root` 是 npm 12 起从 GitHub 取包要加的）。它读最新 Release 的 `plugin.json`，给出要加进列表的那一项，按 PR 上同样的规则检查，告诉你会不会自动合并；不会的写着原因和改法。
-3. 提一个 PR，只改 `plugins.json`，把自查给出的那一项加在 `plugins` 的最前面。手写的话照这个格式：
+2. 自查：`npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check 你的用户名/仓库名`（要 Node 22.12 以上和 Git；`--allow-git=root` 是 npm 12 起从 GitHub 取包要加的）。它读最新 Release 的 `plugin.json`，给出要加的文件和内容，按 PR 上同样的规则检查，告诉你会不会自动合并；不会的写着原因和改法。
+3. 提一个 PR，只加一个文件 `plugins/<所有者>/<仓库名>.json`（全部小写），内容照自查给出的写；以后改介绍也只改这个文件。手写的话照这个格式：
 
    ```json
    {
-     "id": "你的用户名/仓库名",
      "name": { "zh": "番茄钟", "en": "Pomodoro" },
      "description": { "zh": "……", "en": "……" },
      "author": { "name": "你的名字", "url": "https://example.com" },
@@ -26,21 +25,21 @@
    }
    ```
 
-   - `id` 是仓库的 `所有者/仓库名`，全部小写。
+   - 文件的路径就是插件的 ID：`plugins/` 后面是仓库的 `所有者/仓库名`。
    - `name`、`description`、`author`、`categories`、`screens` 和最新 Release 里的 `plugin.json` 一样；`url` 可以不写。
    - `added` 是加入列表的日期，新加入的排在前面。
 4. 等回复。PR 上的检查跑完后，机器人在 PR 下回复：
    - **没通过检查**：逐条写着原因和改法。改好后往这个 PR 推一个提交，会自动重新检查；要改插件本身的，先发新的 Release。
    - **检查通过，已自动合并**：一小时内出现在 NextTodo 的“添加插件”里。
    - **检查通过，要维护者看一下**：写着原因；有改法的可以照着改，其余的等维护者看，不用另外做什么。
-   - **和 main 冲突**：检查之后 main 有了新的提交、和这个 PR 冲突了。把分支更新到最新的 main 再推一次。
+   - **和 main 冲突**：只在另一个 PR 改了同一个插件的文件时出现。把分支更新到最新的 main 再推一次。
    - **检查没能完成**：多半是 GitHub 临时出了问题，等维护者看，不用另外做什么。
 
-自动合并要同时满足：插件不联网；插件的页面（`plugin.json` 里列的页面、视图、面板、菜单、对话框、设置和后台的 HTML 文件）里按文本搜不到 `eval`、`new Function`、`import(`、带 `src` 的 `<script>`、`window.top`/`parent`/`opener`、`window.location`、`location.href` 这类写法；名字和列表里别的插件不同；只加或改自己仓库的那一项，插件不在停用名单上（哪怕只停用了旧版本）；提 PR 的 GitHub 账号注册满 30 天，列表里已经有你的插件的不受这一条限制。
+自动合并要同时满足：插件不联网，不要 `write`（改事项和文件夹）和 `share`（管理共享）权限：只改自己建的事项的，建在插件自己的文件夹里就用不着 `write`；插件的页面（`plugin.json` 里列的页面、视图、面板、菜单、对话框、设置和后台的 HTML 文件）里按文本搜不到 `eval`、`new Function`、`import(`、带 `src` 的 `<script>`、`window.top`/`parent`/`opener`、`window.location`、`location.href` 这类写法；名字和列表里别的插件、和 NextTodo 的内置插件都不同；只加或改自己仓库的那个文件，插件不在停用名单上（哪怕只停用了旧版本）；提 PR 的 GitHub 账号注册满 30 天，列表里已经有你的插件的不受这一条限制。
 
 另外：草稿 PR 也跑检查，转成正式的才回复和合并；提 PR 或推提交时就和 main 冲突的，GitHub 不跑检查，也不会有回复，先把分支更新到最新的 main；GitHub 新注册的账号第一次提 PR，要等维护者同意才会跑；一个 PR 最多加或改 5 项；同一个人同时开着超过 3 个 PR 时，后开的等维护者看。
 
-之后发新版本不用再改这里：NextTodo 自己去仓库取最新的 Release。名字、介绍这些变了，再提一个 PR 改这一项。用了 `nt.experimental` 的插件不收。
+之后发新版本不用再改这里：NextTodo 自己去仓库取最新的 Release。名字、介绍这些变了，再提一个 PR 改它的文件。用了 `nt.experimental` 的插件不收。
 
 ## 大家想要的插件
 

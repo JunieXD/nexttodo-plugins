@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "像素方块",
+    "en": "Pixel Blocks"
+  },
+  "description": {
+    "zh": "方块、硬边框与草绿点缀的像素风主题",
+    "en": "A pixel-art theme with blocky edges and grass-green accents"
+  },
+  "author": {
+    "name": "Oahgnoh"
+  },
+  "categories": [
+    "theme"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-18"
+}

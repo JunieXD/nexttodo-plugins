@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // The authors' self-check (README.md#加进列表): `npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check
 // <owner/repo>`; npm 12 fetches nothing from git without `--allow-git`.
-// Makes the list entry from the repository's latest Release, then reviews adding it to the list as it is on
-// main (npx fetched this package from main) by the rules a pull request gets, so the author knows before
+// Makes the plugin's file for the list from the repository's latest Release, then reviews adding it to the list as
+// it is on main (npx fetched this package from main) by the rules a pull request gets, so the author knows before
 // opening one.
 
 import { readFileSync } from "node:fs";
-import { latestRelease, manifestOf, review, SELF_CHECK, strictCheck, unpack, versionProblem } from "./review.mjs";
+import { entryText, filesOnDisk, latestRelease, manifestOf, pathOf, review, SELF_CHECK, strictCheck, unpack, versionProblem } from "./review.mjs";
 
 const [command, repo] = process.argv.slice(2);
 const id = repo?.replace(/^https:\/\/github\.com\//i, "").replace(/\/$/, "").toLowerCase() ?? "";
@@ -14,8 +14,8 @@ if (command !== "check" || !/^[a-z0-9-]+\/[a-z0-9._-]+$/.test(id)) {
   console.error(`用法：${SELF_CHECK}`);
   process.exit(2);
 }
-const list = (file) => JSON.parse(readFileSync(new URL(`../${file}`, import.meta.url), "utf8"));
-const before = list("plugins.json");
+const before = filesOnDisk();
+const path = pathOf(id);
 
 const release = await latestRelease(id);
 if (release.missing) {
@@ -34,9 +34,8 @@ if (version) {
   console.log(`✗ ${id}: ${version.text}\n  改法：${version.fix}`);
   process.exit(1);
 }
-const was = before.plugins.find((p) => p.id === id);
+const was = before[path] && JSON.parse(before[path]);
 const entry = {
-  id,
   name: { zh: m.name.zh, en: m.name.en },
   description: { zh: m.description.zh, en: m.description.en },
   author: m.author.url === undefined ? { name: m.author.name } : { name: m.author.name, url: m.author.url },
@@ -49,10 +48,10 @@ if (JSON.stringify(entry) === JSON.stringify(was)) {
   process.exit(0);
 }
 
-const plugins = was ? before.plugins.map((p) => (p.id === id ? entry : p)) : [entry, ...before.plugins];
-const result = await review({ before, after: { plugins }, blocked: list("blocked.json"), changed: ["plugins.json"], author: id.split("/")[0] });
+const blocked = JSON.parse(readFileSync(new URL("../blocked.json", import.meta.url), "utf8"));
+const result = await review({ before, after: { ...before, [path]: entryText(entry) }, blocked, changed: [path], author: id.split("/")[0] });
 console.log(result.lines.join("\n"));
-console.log(`\n${was ? "把 plugins.json 里的这一项换成" : "在 plugins.json 的 \"plugins\" 最前面加上"}：\n${JSON.stringify(entry, null, 2)}\n`);
+console.log(`\n${was ? `把 ${path} 换成` : `新建文件 ${path}，内容是`}：\n${entryText(entry)}`);
 console.log(
   {
     fail: "按上面的改法改好，再查一次。",

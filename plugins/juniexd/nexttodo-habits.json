@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "习惯打卡",
+    "en": "Habits"
+  },
+  "description": {
+    "zh": "为习惯设定每周次数，每日打卡，查看本周的完成情况",
+    "en": "Set a weekly target for each habit, check in daily, and see how this week is going"
+  },
+  "author": {
+    "name": "NextTodo"
+  },
+  "categories": [
+    "habit"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-10"
+}

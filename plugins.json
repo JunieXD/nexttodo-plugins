@@ -1,30 +1,6 @@
 {
   "plugins": [
     {
-      "id": "cxynszs1920/nexttodo-xiangqi",
-      "name": {
-        "zh": "中国象棋",
-        "en": "Chinese Chess"
-      },
-      "description": {
-        "zh": "在 NextTodo 里下中国象棋，支持人机对战、悔棋、提示与棋谱",
-        "en": "Play Chinese Chess in NextTodo, with AI, undo, hints and move records"
-      },
-      "author": {
-        "name": "cxynszs1920",
-        "url": "https://github.com/cxynszs1920"
-      },
-      "categories": [
-        "tool",
-        "focus"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-18"
-    },
-    {
       "id": "cxynszs1920/nexttodo-2048",
       "name": {
         "zh": "2048",
@@ -87,6 +63,76 @@
       },
       "categories": [
         "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-18"
+    },
+    {
+      "id": "cxynszs1920/nexttodo-xiangqi",
+      "name": {
+        "zh": "中国象棋",
+        "en": "Chinese Chess"
+      },
+      "description": {
+        "zh": "在 NextTodo 里下中国象棋，支持人机对战、悔棋、提示与棋谱",
+        "en": "Play Chinese Chess in NextTodo, with AI, undo, hints and move records"
+      },
+      "author": {
+        "name": "cxynszs1920",
+        "url": "https://github.com/cxynszs1920"
+      },
+      "categories": [
+        "tool",
+        "focus"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-18"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-regular-life",
+      "name": {
+        "zh": "规律生活",
+        "en": "Regular Life"
+      },
+      "description": {
+        "zh": "按自己的节奏养成习惯：灵活计划、数值记录、每日打卡与连续天数",
+        "en": "Build habits your way: flexible schedules, numeric logs, daily check-ins and streaks"
+      },
+      "author": {
+        "name": "Meng-Yu-Li",
+        "url": "https://github.com/Meng-Yu-Li"
+      },
+      "categories": [
+        "habit",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-18"
+    },
+    {
+      "id": "oahgnoh/nexttodo-pixel-blocks",
+      "name": {
+        "zh": "像素方块",
+        "en": "Pixel Blocks"
+      },
+      "description": {
+        "zh": "方块、硬边框与草绿点缀的像素风主题",
+        "en": "A pixel-art theme with blocky edges and grass-green accents"
+      },
+      "author": {
+        "name": "Oahgnoh"
+      },
+      "categories": [
+        "theme"
       ],
       "screens": [
         "phone",
@@ -166,50 +212,50 @@
       "added": "2026-12-18"
     },
     {
-      "id": "meng-yu-li/nexttodo-regular-life",
+      "id": "cxynszs1920/nexttodo-progress-bar",
       "name": {
-        "zh": "规律生活",
-        "en": "Regular Life"
+        "zh": "进度条",
+        "en": "Progress"
       },
       "description": {
-        "zh": "按自己的节奏养成习惯：灵活计划、数值记录、每日打卡与连续天数",
-        "en": "Build habits your way: flexible schedules, numeric logs, daily check-ins and streaks"
+        "zh": "从已有事项计算今日、全部、各文件夹的完成进度与趋势",
+        "en": "Today, overall and per-folder completion progress and trends from your tasks"
       },
       "author": {
-        "name": "Meng-Yu-Li",
-        "url": "https://github.com/Meng-Yu-Li"
+        "name": "cxynszs1920",
+        "url": "https://github.com/cxynszs1920"
       },
       "categories": [
-        "habit",
         "stats"
       ],
       "screens": [
         "phone",
         "computer"
       ],
-      "added": "2026-12-18"
+      "added": "2026-12-17"
     },
     {
-      "id": "oahgnoh/nexttodo-pixel-blocks",
+      "id": "oahgnoh/nexttodo-allenoverview",
       "name": {
-        "zh": "像素方块",
-        "en": "Pixel Blocks"
+        "zh": "概览组件",
+        "en": "Overview widgets"
       },
       "description": {
-        "zh": "方块、硬边框与草绿点缀的像素风主题",
-        "en": "A pixel-art theme with blocky edges and grass-green accents"
+        "zh": "“接下来”顶部的两张只读卡片：概览数字条与完成热力图，可分别开关",
+        "en": "Two read-only, switchable cards at the top of Next: an overview strip and a completion heatmap"
       },
       "author": {
-        "name": "Oahgnoh"
+        "name": "Oahgnoh",
+        "url": "https://github.com/Oahgnoh"
       },
       "categories": [
-        "theme"
+        "stats"
       ],
       "screens": [
         "phone",
         "computer"
       ],
-      "added": "2026-12-18"
+      "added": "2026-12-17"
     },
     {
       "id": "suibing06/nexttodo-daily-fortune",
@@ -259,29 +305,6 @@
       "added": "2026-12-17"
     },
     {
-      "id": "oahgnoh/nexttodo-allenoverview",
-      "name": {
-        "zh": "概览组件",
-        "en": "Overview widgets"
-      },
-      "description": {
-        "zh": "“接下来”顶部的两张只读卡片：概览数字条与完成热力图，可分别开关",
-        "en": "Two read-only, switchable cards at the top of Next: an overview strip and a completion heatmap"
-      },
-      "author": {
-        "name": "Oahgnoh",
-        "url": "https://github.com/Oahgnoh"
-      },
-      "categories": [
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-17"
-    },
-    {
       "id": "suibing06/nexttodo-spaced-review",
       "name": {
         "zh": "复习计划",
@@ -306,21 +329,22 @@
       "added": "2026-12-17"
     },
     {
-      "id": "oahgnoh/nexttodo-allencountdown",
+      "id": "baceoog/nexttodo-habit",
       "name": {
-        "zh": "倒数纪念日",
-        "en": "Countdown & Anniversary"
+        "zh": "习惯追踪",
+        "en": "Habit Tracker"
       },
       "description": {
-        "zh": "记录重要的日子",
-        "en": "Track important dates"
+        "zh": "支持灵活计划、自由打卡、习惯强度、年度热力图及 Loop 数据导入。",
+        "en": "Track habits with flexible schedules, optional check-ins, habit scores, yearly heatmaps and Loop import."
       },
       "author": {
-        "name": "Oahgnoh"
+        "name": "baceoog",
+        "url": "https://github.com/baceoog"
       },
       "categories": [
-        "view",
-        "tool"
+        "habit",
+        "stats"
       ],
       "screens": [
         "phone",
@@ -353,21 +377,113 @@
       "added": "2026-12-16"
     },
     {
-      "id": "baceoog/nexttodo-habit",
+      "id": "meng-yu-li/nexttodo-countdown",
       "name": {
-        "zh": "习惯追踪",
-        "en": "Habit Tracker"
+        "zh": "倒计时",
+        "en": "Countdown"
       },
       "description": {
-        "zh": "支持灵活计划、自由打卡、习惯强度、年度热力图及 Loop 数据导入。",
-        "en": "Track habits with flexible schedules, optional check-ins, habit scores, yearly heatmaps and Loop import."
+        "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
+        "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
       },
       "author": {
-        "name": "baceoog",
-        "url": "https://github.com/baceoog"
+        "name": "Meng-Yu-Li"
       },
       "categories": [
-        "habit",
+        "reminder",
+        "view"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-shift-calendar",
+      "name": {
+        "zh": "排班日历",
+        "en": "Shift calendar"
+      },
+      "description": {
+        "zh": "自定义班次、颜色与周期轮班的排班月历：一键排一年，统计上班休息并提醒次日班次",
+        "en": "A shift calendar with custom shifts, colours, cycle rota, work/rest stats and a day-before reminder"
+      },
+      "author": {
+        "name": "Meng-Yu-Li",
+        "url": "https://github.com/Meng-Yu-Li"
+      },
+      "categories": [
+        "view",
+        "reminder",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "meng-yu-li/nexttodo-tick",
+      "name": {
+        "zh": "记一记",
+        "en": "Tick"
+      },
+      "description": {
+        "zh": "记录洗头、充电、浇花等常做的事，点一下记下今天，就能看到距上次多久",
+        "en": "Log the things you do now and then, see how long since the last time, and check the calendar for the days you did"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "view"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "oahgnoh/nexttodo-allencountdown",
+      "name": {
+        "zh": "倒数纪念日",
+        "en": "Countdown & Anniversary"
+      },
+      "description": {
+        "zh": "记录重要的日子",
+        "en": "Track important dates"
+      },
+      "author": {
+        "name": "Oahgnoh"
+      },
+      "categories": [
+        "view",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-16"
+    },
+    {
+      "id": "supershinningfinger/leave-planner",
+      "name": {
+        "zh": "调休编排",
+        "en": "Leave Planner"
+      },
+      "description": {
+        "zh": "用日历安排加班、调休、请假、迟到与旷工，并自动生成调休待办",
+        "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
+      },
+      "author": {
+        "name": "Myisking"
+      },
+      "categories": [
+        "tool",
         "stats"
       ],
       "screens": [
@@ -424,6 +540,28 @@
       "added": "2026-12-14"
     },
     {
+      "id": "alexshyxie/nexttodo-birthday",
+      "name": {
+        "zh": "生日纪念日",
+        "en": "Birthdays"
+      },
+      "description": {
+        "zh": "给事项标出周年：用「设为生日/纪念日」菜单填年份，事项行上显示「66 岁 / 16 周年」小标签，支持农历和公历的按年重复事项。",
+        "en": "Mark tasks with their years: pick “Mark as anniversary” and enter a year, and the task row shows a badge like “66 y/o”; for yearly repeats, lunar or solar."
+      },
+      "author": {
+        "name": "新奥尔良烤乳猪"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-13"
+    },
+    {
       "id": "vkboy/nexttodo-notion",
       "name": {
         "zh": "Notion 数据库",
@@ -469,28 +607,6 @@
       "added": "2026-12-12"
     },
     {
-      "id": "juniexd/nexttodo-pomodoro",
-      "name": {
-        "zh": "番茄钟",
-        "en": "Pomodoro"
-      },
-      "description": {
-        "zh": "按番茄工作法交替专注和休息，记录每个事项的番茄数，也可正计时",
-        "en": "Alternate focus and breaks with the Pomodoro Technique, count each task's pomodoros, or time with a stopwatch"
-      },
-      "author": {
-        "name": "NextTodo"
-      },
-      "categories": [
-        "focus"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-10"
-    },
-    {
       "id": "juniexd/nexttodo-habits",
       "name": {
         "zh": "习惯打卡",
@@ -513,142 +629,26 @@
       "added": "2026-12-10"
     },
     {
-      "id": "alexshyxie/nexttodo-birthday",
+      "id": "juniexd/nexttodo-pomodoro",
       "name": {
-        "zh": "生日纪念日",
-        "en": "Birthdays"
+        "zh": "番茄钟",
+        "en": "Pomodoro"
       },
       "description": {
-        "zh": "给事项标出周年：用「设为生日/纪念日」菜单填年份，事项行上显示「66 岁 / 16 周年」小标签，支持农历和公历的按年重复事项。",
-        "en": "Mark tasks with their years: pick “Mark as anniversary” and enter a year, and the task row shows a badge like “66 y/o”; for yearly repeats, lunar or solar."
+        "zh": "按番茄工作法交替专注和休息，记录每个事项的番茄数，也可正计时",
+        "en": "Alternate focus and breaks with the Pomodoro Technique, count each task's pomodoros, or time with a stopwatch"
       },
       "author": {
-        "name": "新奥尔良烤乳猪"
+        "name": "NextTodo"
       },
       "categories": [
-        "tool"
+        "focus"
       ],
       "screens": [
         "phone",
         "computer"
       ],
-      "added": "2026-12-13"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-countdown",
-      "name": {
-        "zh": "倒计时",
-        "en": "Countdown"
-      },
-      "description": {
-        "zh": "记生日、纪念日、节日和考试，公历农历都行，还剩多少天一眼看到，到日子当天提醒你",
-        "en": "Keep birthdays, anniversaries, festivals and exams with solar/lunar dates, days-left counts and a reminder on the day"
-      },
-      "author": {
-        "name": "Meng-Yu-Li"
-      },
-      "categories": [
-        "reminder",
-        "view"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-tick",
-      "name": {
-        "zh": "记一记",
-        "en": "Tick"
-      },
-      "description": {
-        "zh": "记录洗头、充电、浇花等常做的事，点一下记下今天，就能看到距上次多久",
-        "en": "Log the things you do now and then, see how long since the last time, and check the calendar for the days you did"
-      },
-      "author": {
-        "name": "Meng-Yu-Li"
-      },
-      "categories": [
-        "view"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "meng-yu-li/nexttodo-shift-calendar",
-      "name": {
-        "zh": "排班日历",
-        "en": "Shift calendar"
-      },
-      "description": {
-        "zh": "自定义班次、颜色与周期轮班的排班月历：一键排一年，统计上班休息并提醒次日班次",
-        "en": "A shift calendar with custom shifts, colours, cycle rota, work/rest stats and a day-before reminder"
-      },
-      "author": {
-        "name": "Meng-Yu-Li",
-        "url": "https://github.com/Meng-Yu-Li"
-      },
-      "categories": [
-        "view",
-        "reminder",
-        "tool"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "supershinningfinger/leave-planner",
-      "name": {
-        "zh": "调休编排",
-        "en": "Leave Planner"
-      },
-      "description": {
-        "zh": "用日历安排加班、调休、请假、迟到与旷工，并自动生成调休待办",
-        "en": "Plan overtime, comp leave, leave, late and absences on a calendar with auto tasks"
-      },
-      "author": {
-        "name": "Myisking"
-      },
-      "categories": [
-        "tool",
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-16"
-    },
-    {
-      "id": "cxynszs1920/nexttodo-progress-bar",
-      "name": {
-        "zh": "进度条",
-        "en": "Progress"
-      },
-      "description": {
-        "zh": "从已有事项计算今日、全部、各文件夹的完成进度与趋势",
-        "en": "Today, overall and per-folder completion progress and trends from your tasks"
-      },
-      "author": {
-        "name": "cxynszs1920",
-        "url": "https://github.com/cxynszs1920"
-      },
-      "categories": [
-        "stats"
-      ],
-      "screens": [
-        "phone",
-        "computer"
-      ],
-      "added": "2026-12-17"
+      "added": "2026-12-10"
     }
   ]
 }

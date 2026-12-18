@@ -7,9 +7,12 @@
   "type": "module",
   "files": [
     "scripts",
-    "plugins.json",
+    "plugins",
     "blocked.json"
   ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
   "bin": {
     "nexttodo-plugins": "scripts/cli.mjs"
   },
