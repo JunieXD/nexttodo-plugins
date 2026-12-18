@@ -1,39 +1,98 @@
 {
   "plugins": [
     {
+      "id": "cxynszs1920/nexttodo-xiangqi",
+      "name": {
+        "zh": "中国象棋",
+        "en": "Chinese Chess"
+      },
+      "description": {
+        "zh": "在 NextTodo 里下中国象棋，支持人机对战、悔棋、提示与棋谱",
+        "en": "Play Chinese Chess in NextTodo, with AI, undo, hints and move records"
+      },
+      "author": {
+        "name": "cxynszs1920",
+        "url": "https://github.com/cxynszs1920"
+      },
+      "categories": [
+        "tool",
+        "focus"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-18"
+    },
+    {
       "id": "suibing06/nexttodo-gantt",
-      "name": { "zh": "甘特图", "en": "Gantt Chart" },
+      "name": {
+        "zh": "甘特图",
+        "en": "Gantt Chart"
+      },
       "description": {
         "zh": "在文件夹里按时间摊开事项：拖动横条改期，连线改依赖，一张图看完整项目。",
         "en": "See a folder on a timeline: drag bars to reschedule, draw links to set dependencies."
       },
-      "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-      "categories": ["view", "tool"],
-      "screens": ["phone", "computer"],
+      "author": {
+        "name": "suibing06",
+        "url": "https://github.com/suibing06"
+      },
+      "categories": [
+        "view",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
       "added": "2026-12-18"
     },
     {
       "id": "suibing06/nexttodo-time-capsule",
-      "name": { "zh": "时间胶囊", "en": "Time Capsule" },
+      "name": {
+        "zh": "时间胶囊",
+        "en": "Time Capsule"
+      },
       "description": {
         "zh": "写一封给未来的信，到了那天才拆开。",
         "en": "Write a letter to your future self — open it only when the day comes."
       },
-      "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-      "categories": ["tool"],
-      "screens": ["phone", "computer"],
+      "author": {
+        "name": "suibing06",
+        "url": "https://github.com/suibing06"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
       "added": "2026-12-18"
     },
     {
       "id": "suibing06/nexttodo-weekly-review",
-      "name": { "zh": "复盘周报", "en": "Weekly Review" },
+      "name": {
+        "zh": "复盘周报",
+        "en": "Weekly Review"
+      },
       "description": {
         "zh": "把一周任务记录整理成可复制的 Markdown 周报，可选 AI 复盘。",
         "en": "Turn a week of task history into a copy-ready Markdown review, with optional AI insights grounded in your own data."
       },
-      "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-      "categories": ["stats", "tool"],
-      "screens": ["phone", "computer"],
+      "author": {
+        "name": "suibing06",
+        "url": "https://github.com/suibing06"
+      },
+      "categories": [
+        "stats",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
       "added": "2026-12-18"
     },
     {
