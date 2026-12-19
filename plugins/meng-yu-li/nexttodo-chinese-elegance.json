@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "国风雅韵",
+    "en": "Chinese Elegance"
+  },
+  "description": {
+    "zh": "朱砂点金、水墨远山的国风主题，配书法标题与五声琴音",
+    "en": "A lavish Chinese ink-and-gold theme with calligraphy titles, silk-paper cards, plum-blossom art and guzheng chimes"
+  },
+  "author": {
+    "name": "Meng-Yu-Li"
+  },
+  "categories": [
+    "theme"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-19"
+}
