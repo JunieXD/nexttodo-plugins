@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "cxynszs1920/nexttodo-pixel-pet",
+      "name": {
+        "zh": "电子宠物(简单版)",
+        "en": "Pixel Pet (Lite)"
+      },
+      "description": {
+        "zh": "经典像素风电子宠物(简单版)：喂养、玩耍、进化、小游戏与弹窗提醒",
+        "en": "A classic pixel pet (Lite): feed, play, evolve, mini-games and popup reminders"
+      },
+      "author": {
+        "name": "cxynszs1920"
+      },
+      "categories": [
+        "tool",
+        "habit"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "furtherun/nexttodo-lucid",
       "name": {
         "zh": "尽览",
