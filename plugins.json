@@ -777,8 +777,8 @@
         "en": "Birthdays"
       },
       "description": {
-        "zh": "给事项标出周年：用「设为生日/纪念日」菜单填年份，事项行上显示「66 岁 / 16 周年」小标签，支持农历和公历的按年重复事项。",
-        "en": "Mark tasks with their years: pick “Mark as anniversary” and enter a year, and the task row shows a badge like “66 y/o”; for yearly repeats, lunar or solar."
+        "zh": "在事项标题后面显示生日或纪念日的周年年龄。",
+        "en": "Show ages and anniversaries after each task's title."
       },
       "author": {
         "name": "新奥尔良烤乳猪"
