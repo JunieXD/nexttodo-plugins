@@ -63,10 +63,6 @@ NextTodo 的用户提过、还没人做的插件。想做哪个，先开一个 i
 
 NextTodo 的社区列表显示的星标、下载量（最近 100 个 Release 里 `plugin.zip` 的下载次数之和）和最新 Release 的发布时间，由各个服务端自己去 GitHub 数，一天更新一次，不存在这个仓库里。
 
-## 镜像
-
-国内的服务器常常下载不了 GitHub 上 Release 的附件，所以每个插件最新的 `plugin.zip` 在每次审查完 PR 后和每 6 小时复制一份到 AtomGit 上的 [JunieXD/nexttodo-plugins](https://atomgit.com/JunieXD/nexttodo-plugins)（`.github/workflows/mirror.yml`），每个插件留最新的两个版本。NextTodo 从 GitHub 下载失败时改从这里下载，下完按 GitHub 给的 SHA-256 核对，对不上的不装。作者不用做什么：照常在 GitHub 上发 Release，6 小时内镜像就有；GitHub 没给 SHA-256 的旧附件不镜像。下载量只数 GitHub 的。
-
 ## 停用名单
 
 `blocked.json` 只记确认是恶意的插件版本。名单上的版本装不上；已经装着的，NextTodo 每天检查更新时把它在各台设备上停用，并写明原因。
