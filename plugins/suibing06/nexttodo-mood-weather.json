@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "心情气象站",
+    "en": "Mood Weather"
+  },
+  "description": {
+    "zh": "把心情写在自带日历上，可配置触发提醒，月底出气象报告。",
+    "en": "Log moods on the calendar, set triggers, and get an AI monthly report."
+  },
+  "author": {
+    "name": "suibing06",
+    "url": "https://github.com/suibing06"
+  },
+  "categories": [
+    "view",
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-19"
+}
