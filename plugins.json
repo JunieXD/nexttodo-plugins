@@ -1,6 +1,30 @@
 {
   "plugins": [
     {
+      "id": "oahgnoh/nexttodo-allenhome",
+      "name": {
+        "zh": "一览",
+        "en": "Overview"
+      },
+      "description": {
+        "zh": "在独立一览页查看卡片概览与年度热力图，可导出热力卡片；只读事项",
+        "en": "A standalone overview page with cards, a yearly heatmap and a share card; read-only"
+      },
+      "author": {
+        "name": "Oahgnoh",
+        "url": "https://github.com/Oahgnoh"
+      },
+      "categories": [
+        "view",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "suibing06/nexttodo-mood-weather",
       "name": {
         "zh": "心情气象站",
