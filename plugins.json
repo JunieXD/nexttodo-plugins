@@ -71,6 +71,30 @@
       "added": "2026-12-19"
     },
     {
+      "id": "meng-yu-li/nexttodo-oracle-atlas",
+      "name": {
+        "zh": "天机星盘",
+        "en": "Oracle Atlas"
+      },
+      "description": {
+        "zh": "把待办排成活星图：算因果链、关键路径与三千种未来，推演今日天机",
+        "en": "Turn to-dos into a living star map: dependency chains, critical paths and 3,000 simulated futures"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "view",
+        "stats",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "meng-yu-li/nexttodo-splendid-new-year",
       "name": {
         "zh": "锦绣新春",
