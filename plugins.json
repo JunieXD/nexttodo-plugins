@@ -71,6 +71,28 @@
       "added": "2026-12-19"
     },
     {
+      "id": "meng-yu-li/nexttodo-splendid-new-year",
+      "name": {
+        "zh": "锦绣新春",
+        "en": "Splendid New Year"
+      },
+      "description": {
+        "zh": "极繁新春贺岁主题：大红灯笼、鎏金祥云、梅花窗花与锣鼓爆竹",
+        "en": "An opulent Lunar New Year theme with red lanterns, gilded auspicious clouds, plum blossoms and drum-and-cracker chimes"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "theme"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "oahgnoh/nexttodo-allenhome",
       "name": {
         "zh": "一览",
