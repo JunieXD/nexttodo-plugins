@@ -6,7 +6,7 @@
 // opening one.
 
 import { readFileSync } from "node:fs";
-import { entryText, filesOnDisk, latestRelease, manifestOf, pathOf, review, SELF_CHECK, strictCheck, unpack, versionProblem } from "./review.mjs";
+import { checkRelease, entryText, filesOnDisk, latestRelease, manifestOf, pathOf, remindsOf, review, SELF_CHECK, unpack, versionProblem } from "./review.mjs";
 
 const [command, repo] = process.argv.slice(2);
 const id = repo?.replace(/^https:\/\/github\.com\//i, "").replace(/\/$/, "").toLowerCase() ?? "";
@@ -16,13 +16,14 @@ if (command !== "check" || !/^[a-z0-9-]+\/[a-z0-9._-]+$/.test(id)) {
 }
 const before = filesOnDisk();
 const path = pathOf(id);
+const was = before[path] && JSON.parse(before[path]);
 
 const release = await latestRelease(id);
 if (release.missing) {
   console.log(`✗ ${id}: ${release.missing.text}\n  改法：${release.missing.fix}`);
   process.exit(1);
 }
-const { passed, said } = strictCheck(release);
+const { passed, said } = checkRelease(release, !was);
 if (!passed) {
   console.log(`${said.trimEnd()}\n✗ ${release.tag} 的 plugin.zip 没通过检查\n  改法：按上面的提示改好插件，发新的 Release，再查一次`);
   process.exit(1);
@@ -34,7 +35,6 @@ if (version) {
   console.log(`✗ ${id}: ${version.text}\n  改法：${version.fix}`);
   process.exit(1);
 }
-const was = before[path] && JSON.parse(before[path]);
 const entry = {
   name: { zh: m.name.zh, en: m.name.en },
   description: { zh: m.description.zh, en: m.description.en },
@@ -44,6 +44,7 @@ const entry = {
   added: was?.added ?? new Date().toISOString().slice(0, 10),
 };
 if (JSON.stringify(entry) === JSON.stringify(was)) {
+  if (remindsOf(said)) console.log(`${said.trimEnd()}\n已经在列表里的插件，不合开发规范的只提醒；发下一个版本时改好`);
   console.log(`✓ 列表里已经有 ${id}，和 ${release.tag} 一致，不用提 PR`);
   process.exit(0);
 }

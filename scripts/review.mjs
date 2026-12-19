@@ -2,7 +2,7 @@
 // with a change to the plugins' files, and whether it may be merged without a maintainer. Shared by check.mjs,
 // which pull requests run, merge.mjs, which merges them, and cli.mjs, the authors' self-check, so all say the same.
 
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -142,24 +142,30 @@ async function download(id) {
   return { tag: release.tag_name, zip: new Uint8Array(await file.arrayBuffer()) };
 }
 
-/** `nexttodo-plugin check --strict` on `release`'s `plugin.zip`: whether it passed, and what it said; once a
- * run. The tool is run with node itself, not through npx, so it works on Windows too; found by the one file its
- * package exports. */
-export function strictCheck(release) {
-  release.checked ??= run(release.zip);
-  return release.checked;
+/** `nexttodo-plugin check` on `release`'s `plugin.zip`, with `--strict` for a plugin coming onto the list: whether it
+ * passed, and what it said; once a run each way. One already on it only has to install: what it says against the
+ * rules for plugins is a reminder, as the rules grow (NextTodo's docs/design/plugins/install.md, 自动审查). The tool
+ * is run with node itself, not through npx, so it works on Windows too; found by the one file its package exports. */
+export function checkRelease(release, strict) {
+  release.checked ??= {};
+  release.checked[strict] ??= run(release.zip, strict);
+  return release.checked[strict];
 }
 
-function run(zip) {
+/** Whether what `checkRelease` said has something against the rules: the tool lists each on a line of its own. */
+export const remindsOf = (said) => said.split("\n").some((l) => l.startsWith("- "));
+
+function run(zip, strict) {
   const bin = join(dirname(createRequire(import.meta.url).resolve("@nexttodo/plugin/plugin.schema.json")), "bin", "nexttodo-plugin.js");
   const dir = mkdtempSync(join(tmpdir(), "plugin-"));
   writeFileSync(join(dir, "plugin.zip"), zip);
   const options = { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, LANG: "zh_CN.UTF-8" } };
   try {
-    return { passed: true, said: execFileSync(process.execPath, [bin, "check", "--strict", join(dir, "plugin.zip")], options) };
-  } catch (e) {
-    if (typeof e.status !== "number") throw e;
-    return { passed: false, said: `${e.stdout}${e.stderr}` };
+    const r = spawnSync(process.execPath, [bin, "check", ...(strict ? ["--strict"] : []), join(dir, "plugin.zip")], options);
+    if (r.error) throw r.error;
+    if (r.status === null) throw new Error(`nexttodo-plugin check 被 ${r.signal} 终止`);
+    // What goes against the rules is on stderr, passed or not.
+    return { passed: r.status === 0, said: `${r.stdout}${r.stderr}` };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -242,12 +248,14 @@ export async function review({ before, after, blocked, changed, author }) {
       problem(`${p.id}: ${release.missing.text}`, release.missing.fix);
       continue;
     }
-    const { passed, said } = strictCheck(release);
+    const listed = was.has(p.id);
+    const { passed, said } = checkRelease(release, !listed);
     lines.push(`检查 ${p.id}（${release.tag}）`, ...said.trimEnd().split("\n").map((l) => `  ${l}`));
     if (!passed) {
-      problem(`${p.id}: ${release.tag} 的 plugin.zip 没通过 nexttodo-plugin check --strict（见上面）`, "按上面的提示改好插件，发新的 Release");
+      problem(`${p.id}: ${release.tag} 的 plugin.zip ${listed ? "装不上" : "没通过 nexttodo-plugin check --strict"}（见上面）`, "按上面的提示改好插件，发新的 Release");
       continue;
     }
+    if (listed && remindsOf(said)) lines.push("  已经在列表里的插件，不合开发规范的只提醒，不挡合并；发下一个版本时改好");
     const files = unpack(release.zip);
     const m = manifestOf(files);
     const mismatch = (field) => problem(`${p.id}: ${field} 和 ${release.tag} 的 plugin.json 不一致`, `插件的文件照自查命令给出的写（${SELF_CHECK}），或者改 plugin.json 后发新的 Release`);
