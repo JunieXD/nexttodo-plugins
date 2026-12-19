@@ -1,6 +1,31 @@
 {
   "plugins": [
     {
+      "id": "furtherun/nexttodo-lucid",
+      "name": {
+        "zh": "尽览",
+        "en": "Lucid"
+      },
+      "description": {
+        "zh": "一屏看清：今天三段、计划、全部、旗标、紧急、完成与文件夹，支持搜索。",
+        "en": "An at-a-glance board: today in three slots, planned, all, flagged, urgent, done, folders and search."
+      },
+      "author": {
+        "name": "furtherun",
+        "url": "https://github.com/furtherun"
+      },
+      "categories": [
+        "view",
+        "reminder",
+        "theme"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "oahgnoh/nexttodo-allenhome",
       "name": {
         "zh": "一览",
