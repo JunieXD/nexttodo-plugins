@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "翡翠花园",
+    "en": "Emerald Garden"
+  },
+  "description": {
+    "zh": "繁花翡翠花园主题，鎏金藤蔓、层叠玫瑰与竖琴金铃",
+    "en": "An opulent emerald garden theme with gilded vines, layered ivory roses, butterflies and harp-bell chimes"
+  },
+  "author": {
+    "name": "Meng-Yu-Li"
+  },
+  "categories": [
+    "theme"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-19"
+}
