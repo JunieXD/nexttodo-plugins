@@ -25,6 +25,28 @@
       "added": "2026-12-19"
     },
     {
+      "id": "screamwolf/nexttodo-comment",
+      "name": {
+        "zh": "事项评论",
+        "en": "Task Comments"
+      },
+      "description": {
+        "zh": "为事项添加 Markdown 评论，支持编辑、导出和 Agent 回复。",
+        "en": "Discuss tasks, edit and export Markdown comments, and let agents reply via CLI."
+      },
+      "author": {
+        "name": "ScreamWolf"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-19"
+    },
+    {
       "id": "suibing06/nexttodo-mood-weather",
       "name": {
         "zh": "心情气象站",
