@@ -61,6 +61,10 @@ Plugins NextTodo's users have asked for that nobody has made yet. To make one, o
 
 The stars, downloads (of `plugin.zip` across its latest 100 Releases) and latest Release date in NextTodo's community list are counted by each server from GitHub itself, once a day; they are not kept in this repository.
 
+## Mirror
+
+Servers in mainland China often can't download Release files from GitHub, so each plugin's latest `plugin.zip` is copied after each pull request's review and every 6 hours to [JunieXD/nexttodo-plugins](https://atomgit.com/JunieXD/nexttodo-plugins) on AtomGit (`.github/workflows/mirror.yml`), keeping each plugin's latest two versions. When NextTodo can't download a package from GitHub, it downloads it from there and checks it against the SHA-256 GitHub gives, installing nothing that doesn't match. Authors needn't do anything: publish releases on GitHub as before, and the mirror has them within 6 hours; older files GitHub gives no SHA-256 for aren't mirrored. Downloads count GitHub's only.
+
 ## Blocklist
 
 `blocked.json` lists only versions of plugins confirmed to be malicious. A version on it can't be installed; where it is installed, NextTodo turns it off on every device at its daily check for updates, saying why.
