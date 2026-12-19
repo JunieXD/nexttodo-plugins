@@ -4,8 +4,8 @@
     "en": "Gantt Chart"
   },
   "description": {
-    "zh": "在文件夹里按时间摊开事项：拖动横条改期，连线改依赖，一张图看完整项目。",
-    "en": "See a folder on a timeline: drag bars to reschedule, draw links to set dependencies."
+    "zh": "顶部时间轴的甘特图：分组色带、状态色条，可按状态和重复事项筛选并拖动改期。",
+    "en": "A gantt with a top time ruler: folder bands, named status bars, per-status and repeating filters, drag to reschedule."
   },
   "author": {
     "name": "suibing06",
