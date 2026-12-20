@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "suibing06/nexttodo-dafeiyu-theme",
+      "name": {
+        "zh": "大肥鱼",
+        "en": "DeepSeek Whale"
+      },
+      "description": {
+        "zh": "深海幻想主题：光柱气泡、鲸鱼娘页眉、圆润卡片与三种配色。",
+        "en": "A deep-sea fantasy theme: light shafts, bubbles, whale-girl art, rounded cards and three palettes."
+      },
+      "author": {
+        "name": "suibing06",
+        "url": "https://github.com/suibing06"
+      },
+      "categories": [
+        "theme"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-20"
+    },
+    {
       "id": "cxynszs1920/nexttodo-pixel-pet",
       "name": {
         "zh": "电子宠物(简单版)",
