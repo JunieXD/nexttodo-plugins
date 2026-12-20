@@ -1,6 +1,28 @@
 {
   "plugins": [
     {
+      "id": "oahgnoh/nexttodo-pixel-pal",
+      "name": {
+        "zh": "口袋小屋",
+        "en": "Pocket Den"
+      },
+      "description": {
+        "zh": "像素宠物：完成事项陪它长大",
+        "en": "A pixel pet that grows as you finish tasks"
+      },
+      "author": {
+        "name": "Pocket Den"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-20"
+    },
+    {
       "id": "suibing06/nexttodo-dafeiyu-theme",
       "name": {
         "zh": "大肥鱼",
