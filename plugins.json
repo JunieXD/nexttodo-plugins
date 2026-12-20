@@ -46,6 +46,28 @@
       "added": "2026-12-20"
     },
     {
+      "id": "sugarmaster666/nexttodo-sticky-notes",
+      "name": {
+        "zh": "便签",
+        "en": "Sticky Notes"
+      },
+      "description": {
+        "zh": "随手记下想法，支持条目和整篇便签、标签着色、Markdown、搜索与置顶",
+        "en": "Jot down thoughts as entry or free notes, color by tag, with Markdown, search and pinning"
+      },
+      "author": {
+        "name": "sugarmaster666"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-20"
+    },
+    {
       "id": "suibing06/nexttodo-dafeiyu-theme",
       "name": {
         "zh": "大肥鱼",
