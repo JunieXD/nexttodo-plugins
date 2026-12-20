@@ -4,8 +4,8 @@
     "en": "Lucid"
   },
   "description": {
-    "zh": "一屏看清今天、计划、全部、旗标、紧急、完成与我的列表，支持搜索。",
-    "en": "An at-a-glance board: today, planned, all, flagged, urgent, done and your lists, with search."
+    "zh": "NextTodo 的新主页：今天、计划、全部、旗标、紧急、完成与我的列表。",
+    "en": "A new home page for NextTodo: today, planned, all, flagged, urgent, done and your lists — all on one screen."
   },
   "author": {
     "name": "furtherun",
@@ -13,8 +13,7 @@
   },
   "categories": [
     "view",
-    "reminder",
-    "theme"
+    "reminder"
   ],
   "screens": [
     "phone",
