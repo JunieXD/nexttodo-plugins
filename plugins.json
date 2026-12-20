@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "meng-yu-li/nexttodo-quadrant",
+      "name": {
+        "zh": "四象限",
+        "en": "Quadrant"
+      },
+      "description": {
+        "zh": "把事项分成四格，长按拖动换格，写回象限星标与日历标记",
+        "en": "Four quadrants to drop tasks into, with badges and calendar marks"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "view",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-20"
+    },
+    {
       "id": "oahgnoh/nexttodo-pixel-pal",
       "name": {
         "zh": "口袋小屋",
