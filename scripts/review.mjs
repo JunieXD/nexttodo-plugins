@@ -16,8 +16,9 @@ const MOST_CHANGES = 5;
 const MOST_ZIP_BYTES = 20 * 1024 * 1024;
 export const SELF_CHECK = "npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check <所有者/仓库名>";
 
-/** Code fetched or built at run time, or reaching out of the plugin's frame; by text, so lookalikes count too. */
-const RISKY = /\beval\s*\(|\bnew\s+Function\b|\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\.(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)\s*\.|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/;
+/** Code fetched or built at run time, or reaching out of the plugin's frame; by text, so lookalikes count too. A method named
+ * import (`t.import(n)`) loads nothing; after a spread (`...import(`) it is the real one. */
+const RISKY = /\beval\s*\(|\bnew\s+Function\b|(?<![^.]\.)\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\.(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)\s*\.|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/;
 
 const object = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes(k));

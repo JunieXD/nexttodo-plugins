@@ -35,7 +35,7 @@
    - **和 main 冲突**：只在另一个 PR 改了同一个插件的文件时出现。把分支更新到最新的 main 再推一次。
    - **检查没能完成**：多半是 GitHub 临时出了问题，等维护者看，不用另外做什么。
 
-自动合并要同时满足：插件不联网，不要 `write`（改事项和文件夹）和 `share`（管理共享）权限：只改自己建的事项的，建在插件自己的文件夹里就用不着 `write`；插件的页面（`plugin.json` 里列的页面、视图、面板、菜单、对话框、设置和后台的 HTML 文件）里按文本搜不到 `eval`、`new Function`、`import(`、带 `src` 的 `<script>`、`window.top`/`parent`/`opener`、`window.location`、`location.href` 这类写法；名字和列表里别的插件、和 NextTodo 的内置插件都不同；只加或改自己仓库的那个文件，插件不在停用名单上（哪怕只停用了旧版本）；提 PR 的 GitHub 账号注册满 30 天，列表里已经有你的插件的不受这一条限制。
+自动合并要同时满足：插件不联网，不要 `write`（改事项和文件夹）和 `share`（管理共享）权限：只改自己建的事项的，建在插件自己的文件夹里就用不着 `write`；插件的页面（`plugin.json` 里列的页面、视图、面板、菜单、对话框、设置和后台的 HTML 文件）里按文本搜不到 `eval`、`new Function`、`import(`（`t.import(` 这样调用名叫 import 的方法不算）、带 `src` 的 `<script>`、`window.top`/`parent`/`opener`、`window.location`、`location.href` 这类写法；名字和列表里别的插件、和 NextTodo 的内置插件都不同；只加或改自己仓库的那个文件，插件不在停用名单上（哪怕只停用了旧版本）；提 PR 的 GitHub 账号注册满 30 天，列表里已经有你的插件的不受这一条限制。
 
 另外：草稿 PR 也跑检查，转成正式的才回复和合并；提 PR 或推提交时就和 main 冲突的，GitHub 不跑检查，也不会有回复，先把分支更新到最新的 main；GitHub 新注册的账号第一次提 PR，要等维护者同意才会跑；一个 PR 最多加或改 5 项；同一个人同时开着超过 3 个 PR 时，后开的等维护者看。
 
