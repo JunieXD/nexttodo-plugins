@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "开心农场",
+    "en": "Happy Farm"
+  },
+  "description": {
+    "zh": "种菜浇水收金币：288 种作物、节日限定、道具与随机事件的小农场",
+    "en": "Plant, water, harvest: 288 crops, festival seeds, items and events"
+  },
+  "author": {
+    "name": "Meng-Yu-Li"
+  },
+  "categories": [
+    "view"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-21"
+}
