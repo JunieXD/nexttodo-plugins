@@ -41,7 +41,7 @@ Also: a draft gets the check too, but the reply and the merge only once it's mar
 
 New versions need nothing here: NextTodo takes the latest Release from the repository itself. When the name, description or the like change, open another pull request changing its file. Plugins using `nt.experimental` aren't taken.
 
-A plugin coming onto the list has to pass `nexttodo-plugin check --strict`, keeping to the [rules](https://juniexd.github.io/NextTodo/en/guide/plugins#rules): a name of 12 characters at most in Chinese and 30 in English, without “plugin”; a screenshot at least; a `README.md` that starts with a paragraph on what it does and has the sections “怎么用” and the others. For a plugin already on the list, changing its file only needs it to install: what goes against the rules is a reminder in the reply, not keeping it out. The rules grow, and plugins already listed go on installing, updating and staying on the list.
+A plugin coming onto the list has to pass `nexttodo-plugin check --strict`, keeping to the [rules](https://juniexd.github.io/NextTodo/en/guide/plugins#rules): a name of 12 characters at most in Chinese and 30 in English, without “plugin”; a screenshot at least; a `README.md` for users, starting with a paragraph on what it does and with the sections “怎么用” and the others, what is for developers going in `DEVELOPMENT.md`. For a plugin already on the list, changing its file only needs it to install: what goes against the rules is a reminder in the reply, not keeping it out. The rules grow, and plugins already listed go on installing, updating and staying on the list.
 
 ## Plugins people want
 
