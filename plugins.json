@@ -1,6 +1,28 @@
 {
   "plugins": [
     {
+      "id": "juniexd/nexttodo-calendar-import",
+      "name": {
+        "zh": "导入日历",
+        "en": "Calendar import"
+      },
+      "description": {
+        "zh": "把别的日历导出的 .ics 文件导入为日程或事项，带上重复和提醒",
+        "en": "Import .ics files from other calendars as events or tasks, with their repeats and reminders"
+      },
+      "author": {
+        "name": "NextTodo"
+      },
+      "categories": [
+        "integration"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-21"
+    },
+    {
       "id": "meng-yu-li/nexttodo-happy-farm",
       "name": {
         "zh": "开心农场",
