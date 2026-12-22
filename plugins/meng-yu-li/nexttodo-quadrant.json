@@ -4,8 +4,8 @@
     "en": "Quadrant"
   },
   "description": {
-    "zh": "四象限分格待办：新建后弹窗选格、标签指令入格、拖拽换格，标题小标签与日历标记",
-    "en": "Eisenhower quadrants: pick a quadrant after adding, marker tags, drag-and-drop, badges and calendar marks"
+    "zh": "四象限分格待办：新建后弹窗选格、拖拽换格，标题小标签与日历标记",
+    "en": "Eisenhower quadrants: pick a quadrant after adding, drag-and-drop, badges and calendar marks"
   },
   "author": {
     "name": "Meng-Yu-Li"
