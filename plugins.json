@@ -47,6 +47,31 @@
       "added": "2026-12-23"
     },
     {
+      "id": "zgxyms/nexttodo-courseboard",
+      "name": {
+        "zh": "课程表",
+        "en": "CourseBoard"
+      },
+      "description": {
+        "zh": "按学期管理课表、单双周、调停课、作业考试与原生日历提醒",
+        "en": "Semester schedules, odd/even weeks, rescheduling, coursework and native calendar reminders"
+      },
+      "author": {
+        "name": "zgxyms",
+        "url": "https://github.com/zgxyms"
+      },
+      "categories": [
+        "view",
+        "reminder",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-23"
+    },
+    {
       "id": "juniexd/nexttodo-calendar-import",
       "name": {
         "zh": "导入日历",
