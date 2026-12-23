@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "从滴答清单导入",
+    "en": "TickTick import"
+  },
+  "description": {
+    "zh": "把滴答清单的备份导入为事项，带上清单、子任务、重复、提醒和完成时间",
+    "en": "Import a TickTick backup as tasks, with its lists, subtasks, repeats, reminders and times done"
+  },
+  "author": {
+    "name": "NextTodo"
+  },
+  "categories": [
+    "integration"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-24"
+}
