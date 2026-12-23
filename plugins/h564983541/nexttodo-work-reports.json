@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "工作总结",
+    "en": "Work reports"
+  },
+  "description": {
+    "zh": "AI 总结周报月报季报半年报年报，从你的定稿中学习",
+    "en": "AI work reports that learn from your edited finals"
+  },
+  "author": {
+    "name": "hu"
+  },
+  "categories": [
+    "tool",
+    "stats"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-23"
+}
