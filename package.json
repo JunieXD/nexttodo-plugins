@@ -20,7 +20,7 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@nexttodo/plugin": "1.5.0",
+    "@nexttodo/plugin": "1.6.0",
     "fflate": "0.8.4"
   }
 }
