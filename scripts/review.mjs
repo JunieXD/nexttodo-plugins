@@ -17,8 +17,10 @@ const MOST_ZIP_BYTES = 20 * 1024 * 1024;
 export const SELF_CHECK = "npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check <所有者/仓库名>";
 
 /** Code fetched or built at run time, or reaching out of the plugin's frame; by text, so lookalikes count too. A method named
- * import (`t.import(n)`) loads nothing; after a spread (`...import(`) it is the real one. */
-const RISKY = /\beval\s*\(|\bnew\s+Function\b|(?<![^.]\.)\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\.(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)\s*\.|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/;
+ * import (`t.import(n)`) loads nothing; after a spread (`...import(`) it is the real one. A bare `parent.` or `top.` is
+ * mostly a variable of the plugin's own (`parent.id`), so it counts only with what lets a frame of another
+ * origin, as a plugin's is, act on a window or reach the ones in it: the rest of the real one throws or does no harm. */
+const RISKY = /\beval\s*\(|\bnew\s+Function\b|(?<![^.]\.)\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\s*\.\s*(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)(?:\s*\.(?:top|parent|opener))*\s*\.\s*(?:postMessage|location|close|frames|window|self)\b|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/g;
 
 const object = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes(k));
@@ -300,8 +302,8 @@ export async function review({ before, after, blocked, changed, author }) {
         reason("unread", `${p.id}: 读不到页面 ${file}`);
         continue;
       }
-      const risky = strFromU8(files[file]).match(RISKY);
-      if (risky) reason("risky", `${p.id}: ${file} 里有 ${risky[0]}`);
+      const risky = new Set(strFromU8(files[file]).match(RISKY));
+      if (risky.size) reason("risky", `${p.id}: ${file} 里有 ${[...risky].join("、")}`);
     }
     const taken = plugins.filter((o) => o.id !== p.id).flatMap(names);
     if (names(p).some((n) => BUILT_IN.includes(n))) reason("name", `${p.id}: 名字和内置插件相同`);
