@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "棱镜系列",
+    "en": "Prism Collection"
+  },
+  "description": {
+    "zh": "玻璃主题上的八套流行配色，深浅自适应，可自由切换。",
+    "en": "Eight bold palettes on Glass with light and dark support."
+  },
+  "author": {
+    "name": "Oahgnoh",
+    "url": "https://github.com/Oahgnoh"
+  },
+  "categories": [
+    "theme"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-24"
+}
