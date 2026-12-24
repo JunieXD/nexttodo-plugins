@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "习惯",
+    "en": "Habit"
+  },
+  "description": {
+    "zh": "像滴答清单一样打卡习惯：7 天打卡表、连续天数、月历与完成率，一点即完成",
+    "en": "Track habits like TickTick with a 7-day grid, streaks, a monthly calendar and completion rate, and one-tap check-in"
+  },
+  "author": {
+    "name": "一块四毛七"
+  },
+  "categories": [
+    "habit",
+    "view",
+    "stats"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-24"
+}
