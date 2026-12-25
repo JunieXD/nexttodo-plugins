@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "从 To Do 导入",
+    "en": "Microsoft To Do import"
+  },
+  "description": {
+    "zh": "登录微软账号，把 To Do 的列表和任务导入为事项，带上日期、重复、提醒和步骤",
+    "en": "Sign in to Microsoft and import your To Do lists as tasks, with their dates, repeats, reminders and steps"
+  },
+  "author": {
+    "name": "NextTodo"
+  },
+  "categories": [
+    "integration"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-25"
+}
