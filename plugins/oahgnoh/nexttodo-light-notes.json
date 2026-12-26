@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "轻记",
+    "en": "Light Notes"
+  },
+  "description": {
+    "zh": "随手写下 Markdown 笔记，搜索、星标和勾选清单。",
+    "en": "Write, search and star Markdown notes with interactive checklists."
+  },
+  "author": {
+    "name": "Oahgnoh"
+  },
+  "categories": [
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-26"
+}
