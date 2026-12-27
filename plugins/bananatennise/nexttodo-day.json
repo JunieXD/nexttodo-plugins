@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "一天",
+    "en": "Day"
+  },
+  "description": {
+    "zh": "按时间线计划或者安排一天的事项：长按空白处添加，拖动调整时间",
+    "en": "Plan a day on a timeline: hold an empty time to add, drag to adjust the time"
+  },
+  "author": {
+    "name": "BananaTennise"
+  },
+  "categories": [
+    "view"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-26"
+}
