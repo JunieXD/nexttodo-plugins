@@ -1,6 +1,28 @@
 {
   "plugins": [
     {
+      "id": "meng-yu-li/nexttodo-mylist100",
+      "name": {
+        "zh": "愿望清单",
+        "en": "MyList100 Wishlist"
+      },
+      "description": {
+        "zh": "记下想实现的愿望，分类可自定义，进度支持数值型",
+        "en": "Keep wishes without a cap, with custom categories and numeric progress"
+      },
+      "author": {
+        "name": "Meng-Yu-Li"
+      },
+      "categories": [
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-28"
+    },
+    {
       "id": "bananatennise/nexttodo-day",
       "name": {
         "zh": "一天",
