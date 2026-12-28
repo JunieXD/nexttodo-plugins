@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "星愿便签",
+    "en": "Starwish Note"
+  },
+  "description": {
+    "zh": "Windows桌面便签需安装内置EXE助手，支持跨端同步和自定义布局。",
+    "en": "Windows desktop notes need the bundled EXE companion; sync, edit and customize notes across devices."
+  },
+  "author": {
+    "name": "Starwish Note project"
+  },
+  "categories": [
+    "tool"
+  ],
+  "screens": [
+    "computer",
+    "phone"
+  ],
+  "added": "2026-12-29"
+}
