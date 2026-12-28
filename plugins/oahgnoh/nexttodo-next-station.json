@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "下一站",
+    "en": "Next Station"
+  },
+  "description": {
+    "zh": "五条线路，五款昼夜列车与站台。沿地铁图查看事项依赖，听轻柔到站音。",
+    "en": "Five railway lines with day and night trains and platforms, a metro-style dependency graph and gentle chimes."
+  },
+  "author": {
+    "name": "Oahgnoh",
+    "url": "https://github.com/Oahgnoh"
+  },
+  "categories": [
+    "theme"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-28"
+}
