@@ -66,8 +66,57 @@ const ID = new RegExp(`^${OWNER_REPO}$`);
 /** A plugin's file in the list, `plugins/<owner>/<repo>.json`: its path is its `id`. */
 const ENTRY = new RegExp(`^plugins/(${OWNER_REPO})\\.json$`);
 export const pathOf = (id) => `plugins/${id}.json`;
-/** NextTodo's built-in plugins' names in either language (docs/design/plugins.md#内置插件), as `names` gives them. */
-const BUILT_IN = ["日历", "Calendar", "农历", "Lunar calendar", "节假日", "Holidays", "倒数日", "Countdown", "AI 整理", "AI", "每日汇总", "Daily digest", "附件", "Attachments", "回顾", "Recap", "写入系统日历", "Add to system calendar", "隐私锁", "Privacy lock", "日历订阅", "Calendar subscription", "邮件和推送", "Email and push"].map((n) => n.toLowerCase());
+/** A name without what hardly tells it from another: case, width, spaces and punctuation. */
+const bare = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") || name;
+/** NextTodo's built-in plugins' names in either language (docs/design/plugins.md#内置插件). */
+const BUILT_IN = ["日历", "Calendar", "农历", "Lunar calendar", "节假日", "Holidays", "倒数日", "Countdown", "AI 整理", "AI", "每日汇总", "Daily digest", "附件", "Attachments", "回顾", "Recap", "写入系统日历", "Add to system calendar", "隐私锁", "Privacy lock", "日历订阅", "Calendar subscription", "邮件和推送", "Email and push"].map(bare);
+
+/** What has users take a plugin for NextTodo's own, or for one it vouches for (NextTodo's docs/design/plugins/install.md#官方插件). Words for
+ * being official or looked over, wherever they stand; */
+const VOUCHED = ["官方", "原厂", "第一方", "认证", "已验证", "受信任", "审核", "编辑推荐", "编辑精选", "official", "first-party", "verified", "certified", "trusted", "endorsed", "approved", "editor's choice", "staff pick"];
+/** in a name, an author, a link or a repository, words for a part of the app too; */
+const PART = ["官网", "正版", "授权", "内置", "内建", "自带", "预装", "原生", "默认", "客服", "authorized", "authorised", "built-in", "preinstalled", "default"];
+/** as the whole of an author's name, words for those in charge; */
+const IN_CHARGE = ["系统", "作者", "开发者", "开发组", "开发团队", "团队", "维护者", "管理员", "system", "author", "developer", "developers", "dev team", "team", "staff", "maintainer", "admin", "administrator", "support"];
+/** and in a description, which may well speak of NextTodo, words that make the plugin NextTodo's. */
+const BY_US = ["JunieXD", "by NextTodo", "by the NextTodo", ...["团队", "作者", "开发", "出品", "制作", "推荐", "精选", "内置", "自带", "预装", "team", "built-in"].flatMap((w) => [`NextTodo ${w}`, `NextTodo 的${w}`, `NextTodo's ${w}`])];
+/** The mark of something verified. */
+const TICK = /[✓✔☑✅🗸🗹]/u;
+/** Letters of the Cyrillic and Greek alphabets, and the Latin ones they pass for. */
+const ALIKE = new Map(Array.from("АВЕЅІЈКМНОРСТУХаеѕіјорсухԁΑΒΕΖΗΙΚΜΝΟΡΤΥΧαινορτυ", (c, i) => [c, "ABESIJKMHOPCTYXaesijopcyxdABEZHIKMNOPTYXaivoptu"[i]]));
+/** The letters of `text` by their looks: without case, accents, widths and what is between them, 0 as o, and 1 and l as i. */
+const plain = (text) => text.normalize("NFKD").replace(/[Α-ωЀ-ԯ]/g, (c) => ALIKE.get(c) ?? c).toLowerCase().replaceAll("0", "o").replace(/[1l|]/g, "i").replace(/\P{L}/gu, "");
+/** Where the first part of a link's path is whose the repositories are. */
+const HOSTS = /^(?:www\.)?(?:github|gitee|gitlab|gitcode|atomgit)\.com$/i;
+
+/** What of entry `p` would have users take it for NextTodo's own, or for one it vouches for, each as told to its author. */
+function misleading(p) {
+  const [owner, repo] = p.id.split("/");
+  // Its own: no one else has a repository there.
+  if (owner === "juniexd") return [];
+  // One that says it is not official is as clear as can be.
+  const said = (text, words) => {
+    const letters = plain(text.replace(/非官方|unofficial/gi, " "));
+    return words.filter((w) => letters.includes(plain(w))).map((w) => `“${w}”`);
+  };
+  const tick = (text) => (TICK.test(text) ? ["对勾"] : []);
+  const name = `${p.name.zh}\n${p.name.en}`;
+  const about = `${p.description.zh}\n${p.description.en}`;
+  const { name: author, url = "" } = p.author;
+  // As it is written: read as an address, its letters are gone where they aren't Latin.
+  const [, host, whose] = url.match(/^https:\/\/([^/?#]*)\/?([^/?#]*)/) ?? ["", "", ""];
+  const ours = [...VOUCHED, ...PART, "NextTodo", "JunieXD"];
+  const found = {
+    名字: [...said(name, ours), ...tick(name)],
+    作者: [...said(author, ours), ...IN_CHARGE.filter((w) => plain(w) === plain(author)).map((w) => `“${w}”`), ...tick(author)],
+    作者的链接: said(HOSTS.test(host) ? whose : host, ours),
+    // Made for it isn't made by it.
+    介绍: said(about.replace(/[为给] ?NextTodo/gi, " "), [...VOUCHED, ...BY_US]),
+    // Named after what it is for, as the template has it.
+    仓库名: [...said(owner, ours), ...said(repo, [...VOUCHED, ...PART, "JunieXD"])],
+  };
+  return Object.entries(found).filter(([, what]) => what.length).map(([where, what]) => `${where}里有${what.join("、")}`);
+}
 
 /** Whether `v` is a day that exists, `YYYY-MM-DD`: `Date` takes 2026-02-30 as March 2nd. */
 function day(v) {
@@ -245,6 +294,7 @@ const FIX = {
   share: null,
   risky: "用不着的话换个写法（比如刷新页面改成重新画），发新的 Release 再推一次；确实要用的，维护者会看",
   name: "换个名字：改 plugin.json 发新的 Release，再改插件的文件",
+  misleading: "去掉这些：改 plugin.json 发新的 Release，再改插件的文件，在仓库名里的改仓库名；确实要写的（比如介绍里说的是别家的官方接口），维护者会看",
   control: "去掉中文名里的控制字符，发新的 Release，再改插件的文件",
   account: null,
   unread: null,
@@ -329,7 +379,7 @@ export async function review({ before, after, blocked, changed, author }) {
     reason("owner", `${path}: 不是提 PR 的 ${author} 的仓库`);
   }
   const blockedIds = blocked.blocked.map((b) => b.id);
-  const names = (p) => [p.name.zh, p.name.en].map((n) => n.trim().toLowerCase());
+  const names = (p) => [p.name.zh, p.name.en].map(bare);
   for (const { p, m, files } of checked) {
     // The Chinese name goes into the merge commit's title, which can't carry control characters.
     if (/\p{Cc}/u.test(p.name.zh)) reason("control", `${p.id}: 中文名里有控制字符`);
@@ -349,6 +399,8 @@ export async function review({ before, after, blocked, changed, author }) {
     const taken = plugins.filter((o) => o.id !== p.id).flatMap(names);
     if (names(p).some((n) => BUILT_IN.includes(n))) reason("name", `${p.id}: 名字和内置插件相同`);
     else if (names(p).some((n) => taken.includes(n))) reason("name", `${p.id}: 名字和列表里别的插件相同`);
+    const claims = misleading(p);
+    if (claims.length) reason("misleading", `${p.id}: ${claims.join("，")}，会让人以为是 NextTodo 做的或认可的`);
   }
   const account = await github(`/users/${author}`);
   // An author already in the list was let in by a maintainer or by this check, so the account age no longer matters.
