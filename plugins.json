@@ -327,8 +327,8 @@
         "en": "Calendar import"
       },
       "description": {
-        "zh": "把别的日历导出的 .ics 文件导入为日程或事项，带上重复和提醒",
-        "en": "Import .ics files from other calendars as events or tasks, with their repeats and reminders"
+        "zh": "订阅别的日历，日程自动更新；也能导入 .ics 文件",
+        "en": "Subscribe to other calendars, their events kept up to date, or import .ics files"
       },
       "author": {
         "name": "NextTodo"
