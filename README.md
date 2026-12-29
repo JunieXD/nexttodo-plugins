@@ -41,6 +41,8 @@
 
 之后发新版本不用再改这里：NextTodo 自己去仓库取最新的 Release。名字、介绍这些变了，再提一个 PR 改它的文件。用了 `nt.experimental` 的插件不收。
 
+插件包里不能带可执行文件（EXE、安装包、脚本等），写成 base64 放进页面的也算，加进来和改介绍时都查：程序一旦运行，就不受插件的沙箱和权限限制。要配合电脑上的程序的，把程序放在仓库的 Release 里，由 GitHub Actions 从源码构建，插件里用 `nt.ui.openUrl` 打开下载页。
+
 新加进来的插件要过 `nexttodo-plugin check --strict`，合[开发规范](https://juniexd.github.io/NextTodo/guide/plugins#规范)：名字不超过 12 个字、不带“插件”，至少 1 张截图，`README.md` 只写给用户，开头一段写它做什么、有“怎么用”等几节，写给开发者的放进 `DEVELOPMENT.md`。已经在列表里的插件，改它的文件时只要装得上，不合规范的写在回复里提醒，不挡合并：规范会加新的，已经上架的照常能装、能更新、留在列表里。
 
 ## 大家想要的插件

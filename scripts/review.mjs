@@ -22,6 +22,40 @@ export const SELF_CHECK = "npx --yes --allow-git=root github:JunieXD/nexttodo-pl
  * origin, as a plugin's is, act on a window or reach the ones in it: the rest of the real one throws or does no harm. */
 const RISKY = /\beval\s*\(|\bnew\s+Function\b|(?<![^.]\.)\bimport\s*\(|<script\b[^>]*\ssrc\s*=|\b(?:window|self|globalThis)\s*\.\s*(?:top|parent|opener)\b|(?<![\w$.])(?:top|parent|opener)(?:\s*\.(?:top|parent|opener))*\s*\.\s*(?:postMessage|location|close|frames|window|self)\b|\b(?:window|document|self|globalThis)\.location\b|\blocation\s*\.\s*(?:href|assign|replace|reload)\b|(?<![\w$.])location\s*=(?!=)/g;
 
+/** Programs and scripts for the system to run, by file name. */
+const PROGRAM_FILE = /\.(?:exe|msi|dll|scr|com|bat|cmd|ps1|vbs|sh|bash|zsh|command|py|pyw|rb|pl|jar|apk|dmg|pkg|deb|rpm|appimage)$/i;
+/** What base64 may be wrapped by, also `\n` written out in a string. */
+const BREAK = /\s|\\[rn]/g;
+/** The class id an MSI has at its root: old Word and Excel files start with the same bytes as it. */
+const MSI_CLASS = Buffer.from("84100c0000000000c000000000000046", "hex");
+
+/** Whether `data` starts as a program does: Windows (PE, MSI), Linux (ELF) or Mac (Mach-O). */
+function isProgram(data) {
+  const b = Buffer.from(data);
+  if (b.length < 64) return false;
+  if (b.toString("latin1", 0, 2) === "MZ") {
+    const pe = b.readUInt32LE(60);
+    return b.toString("latin1", pe, pe + 4) === "PE\0\0";
+  }
+  const head = b.toString("hex", 0, 4);
+  if (head === "d0cf11e0") return b.includes(MSI_CLASS);
+  return ["7f454c46", "cffaedfe", "cefaedfe", "cafebabe"].includes(head);
+}
+
+/** The base64 in `data` long enough for `isProgram` (64 bytes). Split rather than matched: a match of megabytes overflows the
+ * regular expression's stack. */
+const base64In = (data) => strFromU8(data, true).replace(BREAK, "").split(/[^A-Za-z0-9+/]/).filter((text) => text.length >= 88);
+
+/** The files of a package that are programs or carry one in base64: once the user runs it, nothing of the plugin's
+ * sandbox or permissions holds it. */
+export const programsIn = (files) =>
+  Object.keys(files).filter(
+    (name) =>
+      PROGRAM_FILE.test(name) ||
+      isProgram(files[name]) ||
+      base64In(files[name]).some((text) => isProgram(Buffer.from(text, "base64"))),
+  );
+
 const object = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
 const only = (v, keys) => object(v) && Object.keys(v).every((k) => keys.includes(k));
 /** In Chinese and English both, as the rules for plugins want (NextTodo's docs/design/plugins/develop.md#开发规范). */
@@ -260,6 +294,13 @@ export async function review({ before, after, blocked, changed, author }) {
     }
     if (listed && remindsOf(said)) lines.push("  已经在列表里的插件，不合开发规范的只提醒，不挡合并；发下一个版本时改好");
     const files = unpack(release.zip);
+    const programs = programsIn(files);
+    if (programs.length) {
+      problem(
+        `${p.id}: ${release.tag} 的 plugin.zip 带着可执行文件：${programs.join("、")}`,
+        "插件包里不能带程序和脚本（EXE、安装包等），写成 base64 放进页面的也算。把它放到仓库的 Release 里，由 GitHub Actions 从源码构建，插件里用 nt.ui.openUrl 打开下载页；改好发新的 Release",
+      );
+    }
     const m = manifestOf(files);
     const mismatch = (field) => problem(`${p.id}: ${field} 和 ${release.tag} 的 plugin.json 不一致`, `插件的文件照自查命令给出的写（${SELF_CHECK}），或者改 plugin.json 后发新的 Release`);
     const version = versionProblem(release, m);
