@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "wzone95/nexttodo-focus-stats",
+      "name": {
+        "zh": "心流时刻",
+        "en": "Focus Stats"
+      },
+      "description": {
+        "zh": "番茄工作法专注计时，可直接完成事项，回看每天的专注与完成时间线",
+        "en": "Pomodoro focus timer that can complete tasks too, with a 0–24 o'clock timeline of each day's focus and completions"
+      },
+      "author": {
+        "name": "wzone95"
+      },
+      "categories": [
+        "focus",
+        "stats"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-29"
+    },
+    {
       "id": "zgxyms/nexttodo-starwish-note",
       "name": {
         "zh": "星愿便签",
