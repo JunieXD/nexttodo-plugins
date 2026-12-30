@@ -1,6 +1,29 @@
 {
   "plugins": [
     {
+      "id": "oahgnoh/nexttodo-prism-colors",
+      "name": {
+        "zh": "原色系列",
+        "en": "Prism Colors"
+      },
+      "description": {
+        "zh": "为默认主题搭配八套棱镜色彩和纯黑白，随明暗切换，保留原有样式。",
+        "en": "Eight Prism palettes and a monochrome option for the Default theme, in light and dark. Only the colors change."
+      },
+      "author": {
+        "name": "Oahgnoh",
+        "url": "https://github.com/Oahgnoh"
+      },
+      "categories": [
+        "theme"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2026-12-30"
+    },
+    {
       "id": "juniexd/nexttodo-export",
       "name": {
         "zh": "导出事项",
