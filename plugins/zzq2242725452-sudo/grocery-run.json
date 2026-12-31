@@ -1,0 +1,21 @@
+{
+  "name": {
+    "zh": "超市采购",
+    "en": "Grocery run"
+  },
+  "description": {
+    "zh": "按超市分区整理购物清单，买完一键开启下一轮",
+    "en": "A shopping list sorted by supermarket zone, ready for the next run"
+  },
+  "author": {
+    "name": "红米"
+  },
+  "categories": [
+    "tool"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-31"
+}
