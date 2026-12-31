@@ -1,0 +1,22 @@
+{
+  "name": {
+    "zh": "工作日记",
+    "en": "Work diary"
+  },
+  "description": {
+    "zh": "每天写一句今天干了什么，自动保存同步",
+    "en": "Write what you did today, auto-saved and synced"
+  },
+  "author": {
+    "name": "hu"
+  },
+  "categories": [
+    "tool",
+    "stats"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-23"
+}
