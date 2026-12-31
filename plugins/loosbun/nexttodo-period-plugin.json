@@ -1,0 +1,23 @@
+{
+  "name": {
+    "zh": "经期备孕",
+    "en": "Cycle & Pregnancy"
+  },
+  "description": {
+    "zh": "记录经期，预测排卵日与易孕期，跟踪孕期周数与产检时间",
+    "en": "Log periods, predict ovulation and fertile days, and follow pregnancy weeks and checkups"
+  },
+  "author": {
+    "name": "loosbun",
+    "url": "https://github.com/loosbun"
+  },
+  "categories": [
+    "tool",
+    "reminder"
+  ],
+  "screens": [
+    "phone",
+    "computer"
+  ],
+  "added": "2026-12-31"
+}
