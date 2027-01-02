@@ -1,6 +1,30 @@
 {
   "plugins": [
     {
+      "id": "loosbun/nexttodo-med-reminder-plugin",
+      "name": {
+        "zh": "用药提醒",
+        "en": "Med Reminder"
+      },
+      "description": {
+        "zh": "记录药品、用量和服用时间，按时提醒服药并打卡，查看依从率和剩余药量",
+        "en": "Track medicines, doses and times, get reminders, check off doses, and see adherence and stock"
+      },
+      "author": {
+        "name": "loosbun",
+        "url": "https://github.com/loosbun"
+      },
+      "categories": [
+        "reminder",
+        "tool"
+      ],
+      "screens": [
+        "phone",
+        "computer"
+      ],
+      "added": "2027-01-02"
+    },
+    {
       "id": "loosbun/nexttodo-period-plugin",
       "name": {
         "zh": "经期备孕",
